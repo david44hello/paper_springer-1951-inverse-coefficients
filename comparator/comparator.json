@@ -19,7 +19,19 @@
     "Springer.loewner_trajectory_unique",
     "Springer.inverse_germ",
     "Springer.odd_numerical_of_loewner",
-    "Springer.CoefficientFlow.first_norm_le"
+    "Springer.CoefficientFlow.first_norm_le",
+    "Springer.areaBound_of_sigma",
+    "Springer.odd_theorem_of_loewner",
+    "Springer.springer_odd_of_loewner",
+    "Springer.sigmaBound_of_prime",
+    "Springer.even_order_growth",
+    "Springer.normalizedLoewnerRepresentation",
+    "Springer.odd_theorem_of_area",
+    "Springer.disk_theorem",
+    "Springer.omitted_disk_improvement",
+    "Springer.odd_numerical",
+    "Springer.odd_theorem",
+    "Springer.springer_odd"
   ],
   "definition_names": [],
   "permitted_axioms": [

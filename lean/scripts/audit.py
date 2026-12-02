@@ -17,6 +17,11 @@ MAIN = {
         "disk_theorem_of_loewner", "actual_coefficient_flow",
         "even_order_counterexamples", "even_four", "even_family",
         "omitted_disk_improvement_of_loewner",
+        "areaBound_of_sigma", "odd_theorem_of_loewner",
+        "springer_odd_of_loewner", "sigmaBound_of_prime", "even_order_growth",
+        "normalizedLoewnerRepresentation", "odd_theorem_of_area",
+        "disk_theorem", "omitted_disk_improvement", "odd_numerical",
+        "odd_theorem", "springer_odd",
     )
 }
 
@@ -50,12 +55,12 @@ def check_lean(path, expected):
 def render(reports):
     rows = ["# Springer theorem audit", "",
             f"Lean checked the axiom dependencies of {len(reports)} public theorems. "
-            "The imported main-statement file also checks the paper's three main theorem types.", "",
+            "The imported main-statement file also checks the types of the paper's three main theorems, "
+            "of the conjecture at odd orders, of the growth at even orders, of the area theorem and of the normalized Loewner representation.", "",
             "## Mathematical premises", "",
-            "Theorem 1.4 proves the even-order counterexamples unconditionally. The numerical bound "
-            "and first-coefficient equality condition in Theorem 1.2, and the disk bounds of Theorem 1.3, "
-            "use normalized disk Loewner existence. The full slit-map equality characterization in "
-            "Theorem 1.2 also assumes the classical exterior area-sum estimate for the map.", "",
+            "The exterior area theorem (`Springer.areaBound_of_sigma`) and the normalized disk Loewner "
+            "representation (`Springer.normalizedLoewnerRepresentation`) are both proved from Lean's three "
+            "standard axioms alone, so Theorems 1.2, 1.3, 1.4 and Remark 7.1 hold unconditionally.", "",
             "## Kernel axioms", "",
             "Each row lists the kernel axioms of the full Lean declaration, including its hypotheses. "
             "The inventory includes supporting lemmas.", "",
