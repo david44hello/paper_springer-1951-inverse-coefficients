@@ -176,10 +176,11 @@ theorem tammi_first {g : ℂ → ℂ} (hg : Sigma g) {ρ : ℝ} (h0 : 0 < ρ) (h
 theorem tammi_third {g : ℂ → ℂ} (hg : Sigma g) {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1)
     (hom : ∀ z ∈ exterior, ρ < ‖g z‖) : ‖inverseCoeff g 3‖ ≤ 1 - ρ^2 := sorry
 
-/-- Tammi (1988): sharp `|B_1| ≤ 1 - ρ^2` and `|B_3| ≤ 1 - ρ^2`, attained by `diskSlitMap ρ`. -/
+/-- Tammi (1988): sharp `|B_1| ≤ 1 - ρ^2` and `|B_3| ≤ 1 - ρ^2`, attained by `diskSlitMap ρ ∈ Sigma`. -/
 theorem tammi_first_third {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
     (∀ g : ℂ → ℂ, Sigma g → (∀ z ∈ exterior, ρ < ‖g z‖) →
       ‖inverseCoeff g 1‖ ≤ 1 - ρ^2 ∧ ‖inverseCoeff g 3‖ ≤ 1 - ρ^2) ∧
+    Sigma (diskSlitMap ρ) ∧
     (∀ z ∈ exterior, ρ < ‖diskSlitMap ρ z‖) ∧
     ‖inverseCoeff (diskSlitMap ρ) 1‖ = 1 - ρ^2 ∧ ‖inverseCoeff (diskSlitMap ρ) 3‖ = 1 - ρ^2 := sorry
 

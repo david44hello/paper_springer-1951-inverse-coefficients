@@ -150,11 +150,12 @@ closed disk of radius `ρ` about the origin, `|B_1|` and `|B_3|` are at most `1 
 theorem tammi_first_third {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) :
     (∀ g : ℂ → ℂ, Sigma g → (∀ z ∈ exterior, ρ < ‖g z‖) →
       ‖inverseCoeff g 1‖ ≤ 1 - ρ^2 ∧ ‖inverseCoeff g 3‖ ≤ 1 - ρ^2) ∧
+    Sigma (diskSlitMap ρ) ∧
     (∀ z ∈ exterior, ρ < ‖diskSlitMap ρ z‖) ∧
     ‖inverseCoeff (diskSlitMap ρ) 1‖ = 1 - ρ^2 ∧ ‖inverseCoeff (diskSlitMap ρ) 3‖ = 1 - ρ^2 := by
   obtain ⟨i1, i3, -, -, -⟩ := diskSlitMap_inverse h0 h1
   obtain ⟨homS, -, -⟩ := diskSlitMap_sharpness h0 h1
-  refine ⟨fun g hg hom => ⟨?_, tammi_third hg h0 h1 hom⟩, fun z hz => by simpa using homS z hz, i1, i3⟩
+  refine ⟨fun g hg hom => ⟨?_, tammi_third hg h0 h1 hom⟩, diskSlitMap_sigma h0 h1, fun z hz => by simpa using homS z hz, i1, i3⟩
   rw [inverseCoeff_first hg, norm_neg]
   exact tammi_first hg h0 h1 hom
 
