@@ -1,11 +1,16 @@
-import Springer.Comparison
-import Springer.ModelEvolution
+module
+
+public import Springer.Comparison
+public import Springer.ModelEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Finset PowerSeries MeasureTheory
 namespace Springer
 
-private def expSeries (c : ℂ) := rescale c (PowerSeries.exp ℂ)
+def expSeries (c : ℂ) := rescale c (PowerSeries.exp ℂ)
 
 private theorem expSeries_coeff (c : ℂ) (m : ℕ) :
     (expSeries c).coeff m = c^m/m.factorial := by

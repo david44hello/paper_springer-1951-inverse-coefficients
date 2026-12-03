@@ -1,4 +1,9 @@
-import Springer.FlowContourBounds
+module
+
+public import Springer.FlowContourBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex MeasureTheory Metric

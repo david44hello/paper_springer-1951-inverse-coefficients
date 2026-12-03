@@ -1,4 +1,9 @@
-import Springer.LoewnerInput
+module
+
+public import Springer.LoewnerInput
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology

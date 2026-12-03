@@ -1,0 +1,185 @@
+version: v0.4
+project:
+  name: "Springer's 1951 Conjecture on Inverse Coefficients Settled: True at Every Odd Order, False at Every Even Order from Four On"
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero external mathematical
+    hypotheses, and zero sorry anywhere in the proof library, all three main theorems of the
+    v3.01 paper settling Springer's 1951 inverse-coefficient conjecture for meromorphic univalent
+    functions g in Sigma_0: (1) Theorem 1.2 (Springer.odd_theorem, springer_odd): the Catalan
+    upper bound |B_{2m+1}| <= C_m = sigma_{2m+1} holds at every odd order, with equality if and
+    only if g is a rotated slit map z + e^{i theta}/z; (2) Theorem 1.3 (Springer.disk_theorem)
+    and Remark 7.1 (Springer.omitted_disk_improvement): the sharp disk localization
+    |B_{2m+1} + 2^{-m} C_m b_1^{m+1}| <= (1 - 2^{-m}) C_m and its omitted-disk sharpening;
+    (3) Theorem 1.4 (Springer.even_four, even_family, even_order_counterexamples,
+    even_order_growth): explicit counterexamples disproving Conjecture 1.1 at every even order
+    n >= 4 (circular-arc map at n = 4 reaching |B_4| = 3/4 > 2/5 and explicit trinomial maps at
+    every 2m >= 6 growing at least as c * 2^n * n^{-3/2}); plus unconditional proofs of the
+    exterior area theorem (areaBound_of_sigma), the normalized disk Loewner parametric
+    representation (normalizedLoewnerRepresentation), and Tammi's 1988 sharp omitted-disk bounds
+    |B_1|, |B_3| <= 1 - rho^2 (TammiDisk.tammi_first_third).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CV
+  - math.CA
+  msc2020:
+  - 30C50
+  - 30C55
+  - 30C75
+sources:
+- title: "Springer's 1951 conjecture on inverse coefficients settled: true at every odd order, false at every even order from four on"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24760938
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24760938
+  relationship: formalizes
+status:
+  scope: >-
+    Formalizes the v3.01 paper (10.5281/zenodo.24760938, 20 pp., PDF MD5
+    7452a907d72a2e04072c3b86f876ddcf, concept DOI 10.5281/zenodo.24458897, Hexagon 2611.00925)
+    in Lean 4.35.0: all 542 public theorems audited in lean/AUDIT.md — including all three main
+    theorems (Theorems 1.2, 1.3, 1.4), Remark 7.1, the classical exterior area theorem, the
+    normalized disk Loewner representation (Theorem 2.1), Tammi's 1988 sharp B_1 and B_3
+    omitted-disk bounds, and supporting classical results (Grunsky, Bazilevich-Netanyahu,
+    Jenkins-Duren, Schiffer-Golusin, Schober, Kubota) — are proved unconditionally from Lean's
+    three standard axioms alone (propext, Classical.choice, Quot.sound) with zero sorry anywhere
+    in the proof library, zero custom axioms, and zero unproved mathematical hypotheses. The
+    self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean) compares all 16
+    unconditional headline declarations covering Theorems 1.2, 1.3, 1.4, 2.1, Remark 7.1, the
+    exterior area theorem, and Tammi's sharp B_1/B_3 omitted-disk bounds; all 30 declarations of
+    the repository comparator/ suite and all 542 public theorems in lean/AUDIT.md are verified
+    on the same byte-identical Lean library. Explicitly NOT formalized (as documented in
+    lean/WHAT_TO_READ.md): reported background literature results outside the main proofs
+    (Kubota's negative-b_1 bound and b_4 + alpha b_1 b_2 bound, Tammi's bounds for B_2 and
+    n >= 5, earlier b_1-dependent bounds at orders >= 7, Baernstein-Schober bounds for another
+    class), unprinted comparisons at orders 11, 13, 29, historical remarks, and open questions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any formalized main theorem statement (Theorems 1.2, 1.3, 1.4, Remark 7.1, Theorem
+    2.1, exterior area theorem, and Tammi's B_1/B_3 bounds). Inverse coefficients are defined
+    directly via the analytic exterior inverse profile (t -> t * invFunOn g exterior t^{-1})
+    matching equation (2) of the paper; normalizedLoewnerRepresentation states the exact
+    parametric representation on [0, log(1/rho)] used in the proof (with trajectory uniqueness
+    also proved separately in loewner_representation_with_uniqueness).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent verifier matched all 16 compared headline declarations against the posted
+    v3.01 Zenodo PDF (10.5281/zenodo.24760938, MD5 7452a907d72a2e04072c3b86f876ddcf), verified
+    that the only edits to the v3.01 Lean library are Lean 4.35 module-mode headers, four shared
+    Nat.AtLeastTwo instances (2, 3, 4, 5) in Springer/Basic.lean and comparator/Challenge/Basic.lean
+    (preventing per-module _proof_1 divergence on numeric literals across modules), exposing four internal helper defs referenced
+    in public declarations under module mode (radicand in DiskSlitMap.lean, exponentLine in
+    ReciprocalResidue.lean, genericProfile in FunctionalPolynomial.lean, and expSeries in
+    ShiftedKernel.lean), two explicit inner-function annotations on HasDerivAt.comp
+    (h := fun t : C => t^2) in DiskSlitMap.lean and KoebeFlowMap.lean (preventing module-mode
+    WHNF unfolding of private Complex.mulAux), and the module-mode probe header in
+    lean/scripts/audit.py (zero mathematical changes to any definition, theorem statement, or
+    proof), cold-built the Lean 4.35.0 module-mode project,
+    ran the 542-theorem axiom audit (scripts/audit.py + ReviewMainTypes.lean), and ran the
+    16-target Palomar registry comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and
+    negative changed-definition control). The 30-target full paper comparator (6-kernel paranoid:
+    Lean default, Lean paranoid, lean4lean, nanoda, con-leche, con-ron; plus external nanoda
+    0.4.32) and whole-library leanchecker replay of Springer ran during packaging on the
+    byte-identical Lean tree; the verifier checked their input hashes and log records.
+alignment:
+  namespace: Springer
+  statements:
+  - source: Theorem 1.2 Catalan upper bound at every odd order with exact rotated-slit equality characterization (p. 4)
+    lean: Springer.odd_theorem
+    module: RegistryChallenge
+    status: proved
+    note: For every g in Sigma_0, |B_{2m+1}| <= C_m for all m, with equality at some m iff g agrees on exterior with a rotated slit map z + e^{i theta}/z (which attains equality at every m).
+  - source: Theorem 1.2 numerical Catalan inequality and necessity of |b_1| = 1 for equality (p. 4)
+    lean: Springer.odd_numerical
+    module: RegistryChallenge
+    status: proved
+    note: Proves |B_{2m+1}| <= C_m and |B_{2m+1}| = C_m -> |b_1| = 1 unconditionally for every g in Sigma_0.
+  - source: Theorem 1.2 & Conjecture 1.1 Springer's conjecture at every odd order with equality case (pp. 2, 4)
+    lean: Springer.springer_odd
+    module: RegistryChallenge
+    status: proved
+    note: For every odd n and g in Sigma_0, |B_n| <= sigma_n with equality iff g is a rotated slit map on exterior.
+  - source: Theorem 1.2 Catalan factorial identity C_m = (2m)! / (m!(m+1)!) (pp. 3-4)
+    lean: Springer.catalan_factorial_real
+    module: RegistryChallenge
+    status: proved
+    note: Identifies Mathlib's catalan m with the printed factorial expression (2m)! / (m!(m+1)!).
+  - source: Theorem 1.3 sharp disk bound and refined odd-order modulus inequality (p. 4)
+    lean: Springer.disk_theorem
+    module: RegistryChallenge
+    status: proved
+    note: Proves |B_{2m+1} + 2^{-m} C_m b_1^{m+1}| <= (1 - 2^{-m}) C_m and |B_{2m+1}| <= C_m - 2^{-m} C_m (1 - |b_1|^{m+1}).
+  - source: Remark 7.1 sharpened disk bound for maps omitting a closed disk D(w, rho) (p. 15)
+    lean: Springer.omitted_disk_improvement
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional omitted-disk strengthening of Theorem 1.3 subtracting the explicit positive rho-dependent series.
+  - source: Theorem 1.4(a) explicit circular-arc counterexample at n = 4 (p. 5)
+    lean: Springer.even_four
+    module: RegistryChallenge
+    status: proved
+    note: Proves arcMap in Sigma_0 maps exterior onto circularArc^c with |B_4| = 3/4 > 2/5 = sigma_4.
+  - source: Theorem 1.4(b) explicit trinomial counterexample family at every even order 2m >= 6 (p. 5)
+    lean: Springer.even_family
+    module: RegistryChallenge
+    status: proved
+    note: For every m >= 3, trinomialMap m in Sigma_0 satisfies |B_{2m}| >= (1/(4m)) C(2m,m) (1 - 1/m)^{m-1} > sigma_{2m}.
+  - source: Theorem 1.4 disproof of Springer's conjecture at every even order n >= 4 (p. 5)
+    lean: Springer.even_order_counterexamples
+    module: RegistryChallenge
+    status: proved
+    note: Combines even_four and even_family to produce g in Sigma_0 with |B_n| > sigma_n for every even n >= 4.
+  - source: Theorem 1.4 exponential growth c * 2^n * n^{-3/2} of even-order counterexamples (p. 6)
+    lean: Springer.even_order_growth
+    module: RegistryChallenge
+    status: proved
+    note: Proves existence of c > 0 such that for every even n >= 4 some g in Sigma_0 satisfies |B_n| >= c * 2^n * n^{-3/2}.
+  - source: Conjecture 1.1 prime-order value sigma_n = 2/(n+1) when n + 1 is prime (pp. 2, 6)
+    lean: Springer.sigmaBound_of_prime
+    module: RegistryChallenge
+    status: proved
+    note: Shows Springer's conjectured bound drops to 2/(n+1) whenever n + 1 is prime, contrasting with exponential counterexample growth.
+  - source: Exterior Area Theorem sum_{k>=1} k |b_k|^2 <= 1 for all g in Sigma_0 (p. 7)
+    lean: Springer.areaBound_of_sigma
+    module: RegistryChallenge
+    status: proved
+    note: Proved from scratch in Lean without axioms; supplies the rigidity step of Theorem 1.2.
+  - source: Theorem 2.1 normalized disk Loewner parametric representation (pp. 7-8)
+    lean: Springer.normalizedLoewnerRepresentation
+    module: RegistryChallenge
+    status: proved
+    note: Proved from scratch in Lean via Montel, Hurwitz, and Riemann mapping theorems without axioms.
+  - source: Tammi (1988) sharp omitted-disk bound |b_1| <= 1 - rho^2 (pp. 15, 18)
+    lean: Springer.TammiDisk.tammi_first
+    module: RegistryChallenge
+    status: proved
+    note: Proves |b_1| <= 1 - rho^2 for every g in Sigma_0 omitting the closed disk of radius rho around 0.
+  - source: Tammi (1988) sharp omitted-disk bound |B_3| <= 1 - rho^2 (pp. 15, 18)
+    lean: Springer.TammiDisk.tammi_third
+    module: RegistryChallenge
+    status: proved
+    note: Proves |B_3| <= 1 - rho^2 for every g in Sigma_0 omitting the closed disk of radius rho around 0.
+  - source: Tammi (1988) joint sharp bounds |B_1|, |B_3| <= 1 - rho^2 attained by diskSlitMap (pp. 15, 18)
+    lean: Springer.TammiDisk.tammi_first_third
+    module: RegistryChallenge
+    status: proved
+    note: Proves both |B_1|, |B_3| <= 1 - rho^2 and attainment of both equalities by the omitted-disk slit map g + rho^2/g = z + 1/z.

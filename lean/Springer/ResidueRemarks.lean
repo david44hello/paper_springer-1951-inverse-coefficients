@@ -4,8 +4,13 @@ non-negative integer coefficients; the first three coefficients of `K_u (H)`; an
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.ReciprocalResidue
-import Springer.ResidueFunctional
+module
+
+public import Springer.ReciprocalResidue
+public import Springer.ResidueFunctional
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open PowerSeries Finset

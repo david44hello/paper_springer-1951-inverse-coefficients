@@ -1,5 +1,10 @@
-import Springer.ComparisonRightSlope
-import Springer.ComparisonLeftSlope
+module
+
+public import Springer.ComparisonRightSlope
+public import Springer.ComparisonLeftSlope
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Finset Complex MeasureTheory

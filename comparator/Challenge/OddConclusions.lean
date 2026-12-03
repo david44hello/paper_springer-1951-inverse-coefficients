@@ -1,5 +1,10 @@
-import Challenge.ComparisonFromFlow
-import Challenge.AreaRigidity
+module
+
+public import Challenge.ComparisonFromFlow
+public import Challenge.AreaRigidity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/OddConclusions.lean -/
 noncomputable section

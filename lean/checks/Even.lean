@@ -1,4 +1,6 @@
-import Springer.EvenTheorem
+module
+
+public import Springer.EvenTheorem
 #print axioms Springer.inverse_germ
 #print axioms Springer.inverse_series
 #print axioms Springer.inverse_residue

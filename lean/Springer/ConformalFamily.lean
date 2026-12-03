@@ -1,7 +1,12 @@
-import Springer.ConformalRoot
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Springer.ConformalRoot
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 A dilation `z ↦ ψ (r z)` of a normalized disk map is the end of a normalized evolution.

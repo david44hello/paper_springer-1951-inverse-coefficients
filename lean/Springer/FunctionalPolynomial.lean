@@ -1,11 +1,16 @@
-import Springer.ResidueFunctional
+module
+
+public import Springer.ResidueFunctional
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Finset PowerSeries
 namespace Springer
 
 /-- Every coefficient is an actual multivariate polynomial in u and the first
 m+1 Laurent coefficients. The variable none represents u. -/
-private def genericProfile (m : ℕ) : PowerSeries (MvPolynomial (Option (Fin (m+1))) ℂ) :=
+def genericProfile (m : ℕ) : PowerSeries (MvPolynomial (Option (Fin (m+1))) ℂ) :=
   PowerSeries.mk fun j => if h : j < m+1 then MvPolynomial.X (some ⟨j,h⟩) else 0
 
 def residuePolynomial (m : ℕ) : MvPolynomial (Option (Fin (m+1))) ℂ :=

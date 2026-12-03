@@ -1,5 +1,10 @@
-import Springer.HerglotzMeasurable
-import Springer.Coefficients
+module
+
+public import Springer.HerglotzMeasurable
+public import Springer.Coefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory Finset
 open scoped Topology

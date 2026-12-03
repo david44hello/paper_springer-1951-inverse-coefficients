@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex MeasureTheory

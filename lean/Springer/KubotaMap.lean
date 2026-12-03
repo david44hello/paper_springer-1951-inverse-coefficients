@@ -6,7 +6,12 @@ g is univalent because (g+3/4)^3 (g-9/8)^2 = z^5 U(1/z)^2 is real and nonnegativ
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.KubotaFourth
+module
+
+public import Springer.KubotaFourth
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric Polynomial

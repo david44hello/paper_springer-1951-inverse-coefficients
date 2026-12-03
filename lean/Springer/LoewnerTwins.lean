@@ -1,6 +1,11 @@
-import Springer.ConformalAssembly
-import Springer.FirstCoefficientFlow
-import Springer.AbstractClaims
+module
+
+public import Springer.ConformalAssembly
+public import Springer.FirstCoefficientFlow
+public import Springer.AbstractClaims
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex

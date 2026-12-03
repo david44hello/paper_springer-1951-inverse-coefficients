@@ -5,8 +5,13 @@ disk of radius `ρ` about the origin: `|B_1| ≤ 1 - ρ^2` and `|B_3| ≤ 1 - ρ
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.DiskSlitMap
-import Springer.PrintedRemarks
+module
+
+public import Springer.DiskSlitMap
+public import Springer.PrintedRemarks
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex

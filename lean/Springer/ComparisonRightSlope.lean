@@ -1,4 +1,9 @@
-import Springer.ComparisonBranches
+module
+
+public import Springer.ComparisonBranches
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex Finset MeasureTheory

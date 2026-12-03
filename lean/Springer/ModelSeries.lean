@@ -1,4 +1,9 @@
-import Springer.ResidueFunctional
+module
+
+public import Springer.ResidueFunctional
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open PowerSeries

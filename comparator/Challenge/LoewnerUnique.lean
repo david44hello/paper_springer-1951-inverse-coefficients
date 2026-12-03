@@ -1,4 +1,9 @@
-import Challenge.LoewnerInput
+module
+
+public import Challenge.LoewnerInput
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/LoewnerUnique.lean -/
 noncomputable section

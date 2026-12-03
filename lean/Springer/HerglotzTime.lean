@@ -1,5 +1,10 @@
-import Springer.HerglotzExistence
-import Springer.TimeChange
+module
+
+public import Springer.HerglotzExistence
+public import Springer.TimeChange
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology

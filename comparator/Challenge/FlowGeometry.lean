@@ -1,12 +1,17 @@
-import Challenge.LoewnerInput
-import Challenge.Comparison
-import Challenge.TimeChange
-import Challenge.HerglotzCoefficients
-import Challenge.LaurentFlow
-import Challenge.VelocityCoefficients
-import Mathlib
-import Challenge.Basic
-import Challenge.FunctionalEvolution
+module
+
+public import Challenge.LoewnerInput
+public import Challenge.Comparison
+public import Challenge.TimeChange
+public import Challenge.HerglotzCoefficients
+public import Challenge.LaurentFlow
+public import Challenge.VelocityCoefficients
+public import Mathlib
+public import Challenge.Basic
+public import Challenge.FunctionalEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/FlowGeometry.lean -/
 noncomputable section

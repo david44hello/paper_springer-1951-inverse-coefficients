@@ -1,6 +1,11 @@
-import Springer.ReciprocalResidue
-import Springer.ModelDerivative
-import Springer.ShiftResidue
+module
+
+public import Springer.ReciprocalResidue
+public import Springer.ModelDerivative
+public import Springer.ShiftResidue
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open PowerSeries Finset

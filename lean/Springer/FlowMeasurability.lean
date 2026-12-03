@@ -1,5 +1,10 @@
-import Springer.HerglotzCoefficients
-import Springer.TimeChange
+module
+
+public import Springer.HerglotzCoefficients
+public import Springer.TimeChange
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Complex Filter

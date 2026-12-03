@@ -1,5 +1,10 @@
-import Springer.ComparisonInduction
-import Springer.RadialTransport
+module
+
+public import Springer.ComparisonInduction
+public import Springer.RadialTransport
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Finset Complex MeasureTheory PowerSeries

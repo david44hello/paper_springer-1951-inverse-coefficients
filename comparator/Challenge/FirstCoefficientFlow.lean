@@ -1,4 +1,9 @@
-import Challenge.ActualCoefficientFlow
+module
+
+public import Challenge.ActualCoefficientFlow
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/FirstCoefficientFlow.lean -/
 noncomputable section

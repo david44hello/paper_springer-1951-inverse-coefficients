@@ -1,4 +1,9 @@
-import Springer.ModelSeries
+module
+
+public import Springer.ModelSeries
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open PowerSeries Finset
 namespace Springer

@@ -1,4 +1,9 @@
-import Springer.FlowGeometry
+module
+
+public import Springer.FlowGeometry
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex MeasureTheory Metric Set Filter

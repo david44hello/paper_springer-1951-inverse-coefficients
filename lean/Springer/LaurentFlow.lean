@@ -1,5 +1,10 @@
-import Springer.TimeChange
-import Springer.Coefficients
+module
+
+public import Springer.TimeChange
+public import Springer.Coefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex Set Filter Function

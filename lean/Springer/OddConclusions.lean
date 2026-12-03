@@ -1,5 +1,10 @@
-import Springer.ComparisonFromFlow
-import Springer.AreaRigidity
+module
+
+public import Springer.ComparisonFromFlow
+public import Springer.AreaRigidity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Complex

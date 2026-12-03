@@ -4,9 +4,14 @@ divisor of `n + 1` the `n`th inverse coefficient has the modulus of the conjectu
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.Residue
-import Springer.PolynomialCoeff
-import Springer.LowCoefficients
+module
+
+public import Springer.Residue
+public import Springer.PolynomialCoeff
+public import Springer.LowCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric Finset

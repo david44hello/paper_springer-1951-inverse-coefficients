@@ -5,7 +5,12 @@ p-th root transform with `n = 2p - 1`.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.Netanyahu
+module
+
+public import Springer.Netanyahu
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric Finset

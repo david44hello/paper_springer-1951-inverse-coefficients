@@ -1,4 +1,9 @@
-import Challenge.Basic
+module
+
+public import Challenge.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/Slit.lean -/
 noncomputable section

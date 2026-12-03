@@ -1,10 +1,20 @@
-import Mathlib
+module
+
+public import Mathlib
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/Basic.lean -/
 noncomputable section
 open Set Filter Function Complex
 open scoped Topology
 namespace Springer
+
+instance (priority := high) instAtLeastTwo2 : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
+instance (priority := high) instAtLeastTwo3 : Nat.AtLeastTwo 3 := ⟨Nat.le.step (Nat.le_refl 2)⟩
+instance (priority := high) instAtLeastTwo4 : Nat.AtLeastTwo 4 := ⟨Nat.le.step (Nat.le.step (Nat.le_refl 2))⟩
+instance (priority := high) instAtLeastTwo5 : Nat.AtLeastTwo 5 := ⟨Nat.le.step (Nat.le.step (Nat.le.step (Nat.le_refl 2)))⟩
 
 def exterior : Set ℂ := {z | 1 < ‖z‖}
 

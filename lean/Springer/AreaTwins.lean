@@ -1,5 +1,10 @@
-import Springer.AreaTheorem
-import Springer.OddTheorems
+module
+
+public import Springer.AreaTheorem
+public import Springer.OddTheorems
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex

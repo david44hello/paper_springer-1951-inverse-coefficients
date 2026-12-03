@@ -1,0 +1,29 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Springer.odd_theorem",
+    "Springer.odd_numerical",
+    "Springer.springer_odd",
+    "Springer.catalan_factorial_real",
+    "Springer.disk_theorem",
+    "Springer.omitted_disk_improvement",
+    "Springer.even_four",
+    "Springer.even_family",
+    "Springer.even_order_counterexamples",
+    "Springer.even_order_growth",
+    "Springer.sigmaBound_of_prime",
+    "Springer.areaBound_of_sigma",
+    "Springer.normalizedLoewnerRepresentation",
+    "Springer.TammiDisk.tammi_first",
+    "Springer.TammiDisk.tammi_third",
+    "Springer.TammiDisk.tammi_first_third"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

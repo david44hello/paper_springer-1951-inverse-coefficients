@@ -1,7 +1,12 @@
-import Springer.AreaRigidity
-import Springer.AreaEllipse
-import Springer.AreaLaurent
-import Springer.AreaLower
+module
+
+public import Springer.AreaRigidity
+public import Springer.AreaEllipse
+public import Springer.AreaLaurent
+public import Springer.AreaLower
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The area theorem for the exterior class, from the lower bound for the image of an annulus

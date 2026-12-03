@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/Chord.lean -/
 noncomputable section

@@ -5,9 +5,14 @@ square-root transform at an omitted value, chosen on a vertical line that the bo
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.CoefficientBounds
-import Springer.EqualityCases
-import Springer.LowCoefficients
+module
+
+public import Springer.CoefficientBounds
+public import Springer.EqualityCases
+public import Springer.LowCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex MeasureTheory Metric Finset Polynomial

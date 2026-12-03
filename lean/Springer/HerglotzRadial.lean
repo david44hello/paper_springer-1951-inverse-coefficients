@@ -1,5 +1,10 @@
-import Springer.SchwarzRepresentation
-import Springer.HerglotzCoefficients
+module
+
+public import Springer.SchwarzRepresentation
+public import Springer.HerglotzCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Metric MeasureTheory Complex Real Filter
 open scoped Topology ENNReal

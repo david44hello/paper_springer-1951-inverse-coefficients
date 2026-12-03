@@ -1,10 +1,12 @@
 -- Review of the main statements for Springer's inverse-coefficient conjecture.
 -- Independent type checks for the three printed main theorems.
-import Springer.OddTheorems
-import Springer.EvenTheorem
-import Springer.AreaTwins
-import Springer.AbstractClaims
-import Springer.LoewnerTwins
+module
+
+public import Springer.OddTheorems
+public import Springer.EvenTheorem
+public import Springer.AreaTwins
+public import Springer.AbstractClaims
+public import Springer.LoewnerTwins
 
 open Springer Set Complex
 

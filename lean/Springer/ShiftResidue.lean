@@ -1,4 +1,9 @@
-import Springer.FunctionalDerivative
+module
+
+public import Springer.FunctionalDerivative
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open PowerSeries Finset
 namespace Springer

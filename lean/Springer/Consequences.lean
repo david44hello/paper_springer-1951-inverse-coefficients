@@ -4,9 +4,14 @@ range of `B_5` when `b_1 = 0`, and the comparison with bounds of earlier proofs.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.SlitFamily
-import Springer.Dilation
-import Springer.LoewnerTwins
+module
+
+public import Springer.SlitFamily
+public import Springer.Dilation
+public import Springer.LoewnerTwins
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric

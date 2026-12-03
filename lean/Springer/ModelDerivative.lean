@@ -1,5 +1,10 @@
-import Springer.ModelSeries
-import Springer.FunctionalDerivative
+module
+
+public import Springer.ModelSeries
+public import Springer.FunctionalDerivative
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open PowerSeries
 namespace Springer

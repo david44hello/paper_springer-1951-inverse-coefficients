@@ -4,7 +4,12 @@ outer circle.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaPrinciple
+module
+
+public import Springer.AreaPrinciple
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The upper half of the area inequality: the image of an annulus lies in the region swept by the segments

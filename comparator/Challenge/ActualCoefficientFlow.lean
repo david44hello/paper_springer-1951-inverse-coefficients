@@ -1,5 +1,10 @@
-import Challenge.FlowGeometry
-import Challenge.OddConclusions
+module
+
+public import Challenge.FlowGeometry
+public import Challenge.OddConclusions
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ActualCoefficientFlow.lean -/
 noncomputable section

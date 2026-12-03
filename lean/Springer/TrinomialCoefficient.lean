@@ -1,6 +1,11 @@
-import Springer.Trinomial
-import Springer.Residue
-import Springer.PolynomialCoeff
+module
+
+public import Springer.Trinomial
+public import Springer.Residue
+public import Springer.PolynomialCoeff
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Finset Polynomial

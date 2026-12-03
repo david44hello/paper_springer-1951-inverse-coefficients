@@ -1,4 +1,9 @@
-import Springer.FlowDiskBounds
+module
+
+public import Springer.FlowDiskBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex MeasureTheory

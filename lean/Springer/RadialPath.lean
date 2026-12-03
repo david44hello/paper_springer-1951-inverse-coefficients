@@ -1,4 +1,9 @@
-import Springer.FlowRegularity
+module
+
+public import Springer.FlowRegularity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Complex Filter

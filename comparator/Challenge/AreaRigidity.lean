@@ -1,4 +1,9 @@
-import Challenge.DiskConsequences
+module
+
+public import Challenge.DiskConsequences
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/AreaRigidity.lean -/
 noncomputable section

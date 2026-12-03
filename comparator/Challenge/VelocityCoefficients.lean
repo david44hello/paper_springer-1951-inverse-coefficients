@@ -1,5 +1,10 @@
-import Challenge.ReciprocalResidue
-import Challenge.Basic
+module
+
+public import Challenge.ReciprocalResidue
+public import Challenge.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/VelocityCoefficients.lean -/
 noncomputable section

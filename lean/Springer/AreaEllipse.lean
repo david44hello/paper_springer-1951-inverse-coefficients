@@ -1,4 +1,9 @@
-import Springer.Basic
+module
+
+public import Springer.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The upper area bound for the image of an annulus under a map of the exterior class:

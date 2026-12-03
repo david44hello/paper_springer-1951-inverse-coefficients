@@ -1,4 +1,9 @@
-import Springer.ActualCoefficientFlow
+module
+
+public import Springer.ActualCoefficientFlow
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

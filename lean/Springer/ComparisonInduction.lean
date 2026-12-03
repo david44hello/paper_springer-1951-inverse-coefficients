@@ -1,5 +1,10 @@
-import Springer.ComparisonStep
-import Springer.DiskConsequences
+module
+
+public import Springer.ComparisonStep
+public import Springer.DiskConsequences
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Complex Finset

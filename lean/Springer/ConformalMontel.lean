@@ -1,4 +1,9 @@
-import Springer.ConformalBasic
+module
+
+public import Springer.ConformalBasic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Montel's theorem for locally bounded holomorphic sequences, and Hurwitz's theorem on limits of

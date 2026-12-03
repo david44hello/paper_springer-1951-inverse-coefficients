@@ -1,4 +1,9 @@
-import Springer.DiskConsequences
+module
+
+public import Springer.DiskConsequences
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex Finset

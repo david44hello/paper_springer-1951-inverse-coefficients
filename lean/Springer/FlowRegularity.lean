@@ -1,5 +1,10 @@
-import Springer.Comparison
-import Springer.TimeChange
+module
+
+public import Springer.Comparison
+public import Springer.TimeChange
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Complex Filter

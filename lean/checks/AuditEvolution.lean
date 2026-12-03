@@ -1,5 +1,7 @@
-import Springer.ModelEvolution
-import Springer.AreaRigidity
+module
+
+public import Springer.ModelEvolution
+public import Springer.AreaRigidity
 #check Springer.reciprocal_integral
 #print axioms Springer.reciprocal_integral
 #print axioms Springer.reciprocal_degree_one

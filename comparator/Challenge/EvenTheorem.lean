@@ -1,5 +1,10 @@
-import Challenge.ArcCoefficient
-import Challenge.Basic
+module
+
+public import Challenge.ArcCoefficient
+public import Challenge.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/EvenTheorem.lean -/
 noncomputable section

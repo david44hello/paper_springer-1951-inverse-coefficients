@@ -1,6 +1,11 @@
-import Springer.ArcCoefficient
-import Springer.TrinomialCoefficient
-import Springer.BinomialComparison
+module
+
+public import Springer.ArcCoefficient
+public import Springer.TrinomialCoefficient
+public import Springer.BinomialComparison
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set

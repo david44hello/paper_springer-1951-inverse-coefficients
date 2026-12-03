@@ -4,16 +4,21 @@ where the improved bound for maps that omit a disk is attained.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.SlitFamily
-import Springer.LowCoefficients
-import Springer.LoewnerTwins
+module
+
+public import Springer.SlitFamily
+public import Springer.LowCoefficients
+public import Springer.LoewnerTwins
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric Finset
 open scoped Topology
 namespace Springer
 
-private def radicand (ρ : ℝ) (z : ℂ) := 1 - 4*(ρ:ℂ)^2/(z+z⁻¹)^2
+def radicand (ρ : ℝ) (z : ℂ) := 1 - 4*(ρ:ℂ)^2/(z+z⁻¹)^2
 
 /-- The root of `g + ρ^2 / g = z + 1/z` that behaves like `z` at infinity. -/
 def diskSlitMap (ρ : ℝ) (z : ℂ) := (z+z⁻¹) * (1 + radicand ρ z ^ ((1:ℂ)/2)) / 2
@@ -192,7 +197,7 @@ theorem diskSlitMap_sigma {ρ : ℝ} (h0 : 0<ρ) (h1 : ρ<1) : Sigma (diskSlitMa
     have hsq : HasDerivAt (fun t : ℂ => t^2) 0 0 := by simpa using hasDerivAt_pow 2 (0:ℂ)
     have hF' : HasDerivAt (diskProfile ρ) (deriv (diskProfile ρ) 0) ((fun t : ℂ => t^2) 0) := by
       simpa using hF.hasDerivAt
-    simpa [Function.comp_def] using (hF'.comp (0:ℂ) hsq).deriv
+    simpa [Function.comp_def] using (HasDerivAt.comp (h := fun t : ℂ => t^2) (0:ℂ) hF' hsq).deriv
 
 /-- The image of the exterior is the exterior of the disk of radius `ρ` without the points where `w + ρ^2 / w` lies
 in `[-2, 2]`, which are two radial slits. -/

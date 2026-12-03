@@ -4,8 +4,13 @@ coefficients, and the size of the conjectured bound at even orders.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.Residue
-import Springer.AbstractClaims
+module
+
+public import Springer.Residue
+public import Springer.AbstractClaims
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex Finset

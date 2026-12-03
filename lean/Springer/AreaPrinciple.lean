@@ -3,7 +3,12 @@ The lower bound for the weighted area of the image of an annulus under a map of 
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaPolynomial
+module
+
+public import Springer.AreaPolynomial
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The area inequality `Σ k |h_k|² ≤ Σ n |q_n|²` for `P(g(z)) = Q(z) + H(1/z)`: the area of the image of an

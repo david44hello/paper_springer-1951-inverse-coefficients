@@ -5,12 +5,17 @@ representation to the p-th power transform and compares coefficients with an exp
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.PowerFlow
-import Springer.ConformalAssembly
-import Springer.SlitFamily
-import Springer.Dilation
-import Springer.FlowDiskBounds
-import Springer.PrintedRemarks
+module
+
+public import Springer.PowerFlow
+public import Springer.ConformalAssembly
+public import Springer.SlitFamily
+public import Springer.Dilation
+public import Springer.FlowDiskBounds
+public import Springer.PrintedRemarks
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function MeasureTheory Complex Metric Finset

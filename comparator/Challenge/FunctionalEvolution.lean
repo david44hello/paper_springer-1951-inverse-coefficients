@@ -1,6 +1,11 @@
-import Challenge.ReciprocalResidue
-import Challenge.ModelSeries
-import Challenge.FunctionalDerivative
+module
+
+public import Challenge.ReciprocalResidue
+public import Challenge.ModelSeries
+public import Challenge.FunctionalDerivative
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/FunctionalEvolution.lean -/
 noncomputable section

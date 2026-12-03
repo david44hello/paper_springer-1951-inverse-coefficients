@@ -4,10 +4,15 @@ coefficient and the exact range of the fifth inverse coefficient when the first 
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaFinal
-import Springer.Coefficients
-import Springer.Dilation
-import Springer.Consequences
+module
+
+public import Springer.AreaFinal
+public import Springer.Coefficients
+public import Springer.Dilation
+public import Springer.Consequences
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Coefficient bounds for the exterior class from the area inequality: Grunsky's inequality at order 5 and the

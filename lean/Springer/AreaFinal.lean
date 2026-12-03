@@ -3,8 +3,13 @@ The area inequality for a polynomial of a map of the class, the Faber coefficien
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaInequality
-import Springer.LaurentFlow
+module
+
+public import Springer.AreaInequality
+public import Springer.LaurentFlow
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The area inequality for a polynomial of a map of the exterior class, and the form used for Faber polynomials.

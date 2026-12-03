@@ -1,4 +1,9 @@
-import Springer.FunctionalDerivative
+module
+
+public import Springer.FunctionalDerivative
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open PowerSeries Finset
@@ -68,7 +73,7 @@ theorem reciprocal_cancel (H : PowerSeries ℂ) (a : ℂ) :
 
 /-- Interpolates the exponent while fixing the endpoint u. Its velocity is the
 denominator of the reciprocal direction, exactly as in the integral identity. -/
-private def exponentLine (H : PowerSeries ℂ) (a u v : ℂ) : PowerSeries ℂ :=
+def exponentLine (H : PowerSeries ℂ) (a u v : ℂ) : PowerSeries ℂ :=
   X^2*H + C (u*a)*X + C v * reciprocalDenom H a
 
 private theorem exponentLine_split (H : PowerSeries ℂ) (a u v : ℂ) :

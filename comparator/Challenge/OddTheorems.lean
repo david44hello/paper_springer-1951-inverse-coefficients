@@ -1,5 +1,10 @@
-import Challenge.ActualCoefficientFlow
-import Challenge.OddConclusions
+module
+
+public import Challenge.ActualCoefficientFlow
+public import Challenge.OddConclusions
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/OddTheorems.lean -/
 noncomputable section

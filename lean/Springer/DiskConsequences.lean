@@ -1,5 +1,10 @@
-import Springer.Dilation
-import Springer.Slit
+module
+
+public import Springer.Dilation
+public import Springer.Slit
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex Filter Finset

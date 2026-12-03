@@ -3,7 +3,12 @@ The maps of the part of the even-order theorem for `m ≥ 3` are starlike.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.Basic
+module
+
+public import Springer.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex

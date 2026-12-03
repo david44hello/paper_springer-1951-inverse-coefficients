@@ -1,4 +1,9 @@
-import Springer.Coefficients
+module
+
+public import Springer.Coefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Finset

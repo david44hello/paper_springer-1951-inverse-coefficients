@@ -1,6 +1,11 @@
-import Challenge.Basic
-import Challenge.HerglotzCoefficients
-import Challenge.HerglotzFamily
+module
+
+public import Challenge.Basic
+public import Challenge.HerglotzCoefficients
+public import Challenge.HerglotzFamily
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/HerglotzExistence.lean -/
 noncomputable section

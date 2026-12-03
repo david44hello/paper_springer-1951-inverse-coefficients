@@ -1,4 +1,9 @@
-import Springer.ConformalFlow
+module
+
+public import Springer.ConformalFlow
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Evolution families ending at the dilations of a disk map have a limit ending at the map itself.

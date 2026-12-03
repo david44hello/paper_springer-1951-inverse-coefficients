@@ -1,4 +1,6 @@
-import Springer
+module
+
+public import Springer
 open Springer Set Complex MeasureTheory
 noncomputable section
 

@@ -1,6 +1,11 @@
-import Springer.CauchyFlow
-import Springer.VelocityCoefficients
-import Springer.FunctionalEvolution
+module
+
+public import Springer.CauchyFlow
+public import Springer.VelocityCoefficients
+public import Springer.FunctionalEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex MeasureTheory Set Metric Filter

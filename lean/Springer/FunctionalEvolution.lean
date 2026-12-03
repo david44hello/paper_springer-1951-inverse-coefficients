@@ -1,4 +1,9 @@
-import Springer.ModelEvolution
+module
+
+public import Springer.ModelEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open PowerSeries Finset MeasureTheory

@@ -1,6 +1,11 @@
-import Challenge.HerglotzExistence
-import Challenge.TimeChange
-import Challenge.FlowNormalization
+module
+
+public import Challenge.HerglotzExistence
+public import Challenge.TimeChange
+public import Challenge.FlowNormalization
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/LoewnerInput.lean -/
 noncomputable section

@@ -1,6 +1,11 @@
-import Springer.ConformalRiemann
-import Springer.ConformalFamily
-import Springer.ConformalLimit
+module
+
+public import Springer.ConformalRiemann
+public import Springer.ConformalFamily
+public import Springer.ConformalLimit
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Assembly of the normalized disk Loewner representation from the conformal mapping,

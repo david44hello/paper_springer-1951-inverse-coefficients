@@ -1,5 +1,10 @@
-import Springer.HerglotzRadial
-import Springer.HerglotzFamily
+module
+
+public import Springer.HerglotzRadial
+public import Springer.HerglotzFamily
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Metric Filter MeasureTheory Complex
 open scoped Topology

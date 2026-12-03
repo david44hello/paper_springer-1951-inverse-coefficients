@@ -6,7 +6,12 @@ inversion in a circle: if `U(z) = z + E(1/z)` is analytic and univalent in the e
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaFinal
+module
+
+public import Springer.AreaFinal
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex MeasureTheory Finset Polynomial

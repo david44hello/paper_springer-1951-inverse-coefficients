@@ -1,5 +1,10 @@
-import Springer.ActualCoefficientFlow
-import Springer.DiskRemark
+module
+
+public import Springer.ActualCoefficientFlow
+public import Springer.DiskRemark
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Complex
 namespace Springer

@@ -1,8 +1,13 @@
-import Springer.ConformalBasic
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Springer.ConformalBasic
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Zero-free holomorphic functions on an unholed domain have holomorphic square roots.

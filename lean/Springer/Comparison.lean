@@ -1,5 +1,10 @@
-import Springer.ModelSeries
-import Springer.Chord
+module
+
+public import Springer.ModelSeries
+public import Springer.Chord
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Complex

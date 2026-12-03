@@ -1,4 +1,9 @@
-import Springer.Comparison
+module
+
+public import Springer.Comparison
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Complex

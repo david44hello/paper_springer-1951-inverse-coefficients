@@ -1,5 +1,10 @@
-import Springer.ConformalBasic
-import Springer.ConformalMontel
+module
+
+public import Springer.ConformalBasic
+public import Springer.ConformalMontel
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 Estimates for normalized evolution families of disk maps, and the proof that such a family satisfies

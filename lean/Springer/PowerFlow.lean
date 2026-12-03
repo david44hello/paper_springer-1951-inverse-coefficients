@@ -4,12 +4,17 @@ domination by the chain whose representing measures are all concentrated at the 
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.LoewnerPath
-import Springer.CauchyFlow
-import Springer.ContourVelocity
-import Springer.FlowRegularity
-import Springer.LaurentFlow
-import Springer.FlowContourBounds
+module
+
+public import Springer.LoewnerPath
+public import Springer.CauchyFlow
+public import Springer.ContourVelocity
+public import Springer.FlowRegularity
+public import Springer.LaurentFlow
+public import Springer.FlowContourBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Complex Metric Finset

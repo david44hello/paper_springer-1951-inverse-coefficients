@@ -4,7 +4,12 @@ bound `|B_5| ≤ 1 + |b_1|^2`.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.CoefficientBounds
+module
+
+public import Springer.CoefficientBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Finset Polynomial

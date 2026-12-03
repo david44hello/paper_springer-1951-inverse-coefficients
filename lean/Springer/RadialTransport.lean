@@ -1,5 +1,10 @@
-import Springer.ShiftedKernel
-import Springer.FunctionalRegularity
+module
+
+public import Springer.ShiftedKernel
+public import Springer.FunctionalRegularity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex Finset

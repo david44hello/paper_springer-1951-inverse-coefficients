@@ -4,8 +4,13 @@ estimate used in the proof of the flow lemma; and the conformality of the map `�
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaTwins
-import Springer.ConformalRiemann
+module
+
+public import Springer.AreaTwins
+public import Springer.ConformalRiemann
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric Finset
@@ -92,7 +97,7 @@ theorem second_coeff_norm_le_two {f : ℂ → ℂ} (ha : AnalyticOnNhd ℂ f dis
         (exp (-(L (t^2))/2) * (-(deriv h (t^2) / h (t^2))/2) * (2*t)) t := by
     intro t ht
     have hpow : HasDerivAt (fun x : ℂ => x^2) (2*t) t := by simpa using hasDerivAt_pow 2 t
-    have hc := (hL _ (hsq t ht)).comp t hpow
+    have hc := HasDerivAt.comp (h := fun x : ℂ => x^2) t (hL _ (hsq t ht)) hpow
     have e := (hc.neg.div_const 2).cexp
     refine e.congr_deriv ?_
     simp only [Pi.neg_apply, comp_apply]

@@ -1,5 +1,10 @@
-import Challenge.Basic
-import Challenge.Slit
+module
+
+public import Challenge.Basic
+public import Challenge.Slit
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/DiskConsequences.lean -/
 noncomputable section

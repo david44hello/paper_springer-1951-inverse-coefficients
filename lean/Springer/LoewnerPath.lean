@@ -1,6 +1,11 @@
-import Springer.LoewnerInput
-import Springer.RadialPath
-import Springer.FlowMeasurability
+module
+
+public import Springer.LoewnerInput
+public import Springer.RadialPath
+public import Springer.FlowMeasurability
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Complex

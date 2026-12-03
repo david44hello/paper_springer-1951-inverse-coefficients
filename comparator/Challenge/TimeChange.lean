@@ -1,4 +1,9 @@
-import Challenge.FlowNormalization
+module
+
+public import Challenge.FlowNormalization
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/TimeChange.lean -/
 noncomputable section

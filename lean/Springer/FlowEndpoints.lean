@@ -1,5 +1,10 @@
-import Springer.LaurentFlow
-import Springer.VelocityCoefficients
+module
+
+public import Springer.LaurentFlow
+public import Springer.VelocityCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex

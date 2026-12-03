@@ -1,6 +1,11 @@
-import Springer.LoewnerPath
-import Springer.FlowEndpoints
-import Springer.ContourVelocity
+module
+
+public import Springer.LoewnerPath
+public import Springer.FlowEndpoints
+public import Springer.ContourVelocity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex Filter Function MeasureTheory Metric

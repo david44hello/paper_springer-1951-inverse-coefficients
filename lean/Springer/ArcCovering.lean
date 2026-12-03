@@ -4,7 +4,12 @@ The image of the unit circle under the circular-arc maps: it is a closed arc of 
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.ArcFamily
+module
+
+public import Springer.ArcFamily
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex Metric

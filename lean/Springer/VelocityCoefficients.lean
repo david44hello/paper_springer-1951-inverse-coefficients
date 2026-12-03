@@ -1,5 +1,10 @@
-import Springer.ReciprocalResidue
-import Springer.Coefficients
+module
+
+public import Springer.ReciprocalResidue
+public import Springer.Coefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Finset PowerSeries Set Filter Complex

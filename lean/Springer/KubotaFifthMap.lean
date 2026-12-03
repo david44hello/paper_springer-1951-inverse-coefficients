@@ -4,7 +4,12 @@ It is `g(z) = z σ(1/z)` where `σ(t)^2 = (1 + (6/13) t^2 + (6/13) t^4 + t^6)^(2
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.KubotaFifth
+module
+
+public import Springer.KubotaFifth
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex MeasureTheory Metric Finset Polynomial

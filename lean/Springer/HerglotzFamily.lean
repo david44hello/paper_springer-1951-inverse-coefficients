@@ -1,4 +1,9 @@
-import Springer.HerglotzCoefficients
+module
+
+public import Springer.HerglotzCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology

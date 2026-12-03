@@ -82,7 +82,7 @@ def main():
     print("Main theorem types checked.", flush=True)
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         query = Path(tmp) / "PublicTheorems.lean"
-        query.write_text("import Springer\n" + "".join(f"#print axioms {name}\n" for name in names))
+        query.write_text("module\npublic import Springer\n" + "".join(f"#print axioms {name}\n" for name in names))
         reports = check_lean(query, expected)
     (ROOT / "AUDIT.md").write_text(render(reports))
     print(f"Verified {len(reports)} public theorems against the permitted kernel axioms.")

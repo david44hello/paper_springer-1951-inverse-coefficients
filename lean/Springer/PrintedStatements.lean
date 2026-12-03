@@ -4,10 +4,15 @@ trajectories, and the evolution equation at infinity for a map that omits a clos
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.LoewnerTwins
-import Springer.LoewnerUnique
-import Springer.ActualCoefficientFlow
-import Springer.FlowExterior
+module
+
+public import Springer.LoewnerTwins
+public import Springer.LoewnerUnique
+public import Springer.ActualCoefficientFlow
+public import Springer.FlowExterior
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Function Complex

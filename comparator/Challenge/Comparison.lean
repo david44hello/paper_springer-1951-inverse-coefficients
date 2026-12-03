@@ -1,5 +1,10 @@
-import Challenge.ModelSeries
-import Challenge.Chord
+module
+
+public import Challenge.ModelSeries
+public import Challenge.Chord
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/Comparison.lean -/
 noncomputable section

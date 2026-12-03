@@ -1,4 +1,9 @@
-import Challenge.Comparison
+module
+
+public import Challenge.Comparison
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ComparisonStep.lean -/
 noncomputable section

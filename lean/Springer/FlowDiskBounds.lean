@@ -1,4 +1,9 @@
-import Springer.FlowNormalization
+module
+
+public import Springer.FlowNormalization
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex Filter Asymptotics

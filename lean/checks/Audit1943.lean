@@ -1,10 +1,12 @@
-import Springer.Chord
-import Springer.Dilation
-import Springer.DiskConsequences
-import Springer.AreaRigidity
-import Springer.ModelSeries
-import Springer.FunctionalDerivative
-import Springer.ShiftResidue
+module
+
+public import Springer.Chord
+public import Springer.Dilation
+public import Springer.DiskConsequences
+public import Springer.AreaRigidity
+public import Springer.ModelSeries
+public import Springer.FunctionalDerivative
+public import Springer.ShiftResidue
 
 #check Springer.chord_integral
 #print axioms Springer.chord_integral

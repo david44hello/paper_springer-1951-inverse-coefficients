@@ -1,5 +1,10 @@
-import Springer.HerglotzTime
-import Springer.FlowNormalization
+module
+
+public import Springer.HerglotzTime
+public import Springer.FlowNormalization
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology

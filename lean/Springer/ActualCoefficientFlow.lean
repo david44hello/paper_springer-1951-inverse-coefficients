@@ -1,5 +1,10 @@
-import Springer.FlowContourLaw
-import Springer.OddConclusions
+module
+
+public import Springer.FlowContourLaw
+public import Springer.OddConclusions
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Complex MeasureTheory Set Metric Filter

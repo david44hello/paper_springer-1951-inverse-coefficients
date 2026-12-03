@@ -3,7 +3,12 @@ The remaining facts on the circular-arc maps: all coefficients and the two criti
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.ArcFamily
+module
+
+public import Springer.ArcFamily
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric

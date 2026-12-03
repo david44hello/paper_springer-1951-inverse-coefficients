@@ -1,5 +1,10 @@
-import Springer.AreaTwins
-import Springer.EvenTheorem
+module
+
+public import Springer.AreaTwins
+public import Springer.EvenTheorem
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Complex Finset

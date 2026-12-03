@@ -1,5 +1,10 @@
-import Springer.ContourFlow
-import Springer.Coefficients
+module
+
+public import Springer.ContourFlow
+public import Springer.Coefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Complex Metric Filter

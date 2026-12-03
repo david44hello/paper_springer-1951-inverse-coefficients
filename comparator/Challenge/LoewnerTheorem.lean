@@ -1,4 +1,9 @@
-import Challenge.AreaTheorem
+module
+
+public import Challenge.AreaTheorem
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ConformalAssembly.lean and Springer/LoewnerTwins.lean -/
 noncomputable section

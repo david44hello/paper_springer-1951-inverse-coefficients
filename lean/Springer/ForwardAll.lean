@@ -5,9 +5,14 @@ at even orders from six on by an algebraic family of maps.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.ForwardCounterexample
-import Springer.KubotaMap
-import Springer.ForwardEven
+module
+
+public import Springer.ForwardCounterexample
+public import Springer.KubotaMap
+public import Springer.ForwardEven
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 namespace Springer

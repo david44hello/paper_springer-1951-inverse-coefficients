@@ -1,4 +1,9 @@
-import Springer.Trinomial
+module
+
+public import Springer.Trinomial
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Finset Real

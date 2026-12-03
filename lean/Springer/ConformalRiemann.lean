@@ -1,4 +1,9 @@
-import Springer.ConformalMontel
+module
+
+public import Springer.ConformalMontel
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The Riemann map of a bounded connected domain on which zero-free holomorphic functions have

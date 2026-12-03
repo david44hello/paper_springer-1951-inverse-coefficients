@@ -1,4 +1,9 @@
-import Challenge.ResidueFunctional
+module
+
+public import Challenge.ResidueFunctional
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ModelSeries.lean -/
 noncomputable section

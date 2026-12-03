@@ -1,4 +1,9 @@
-import Challenge.FunctionalDerivative
+module
+
+public import Challenge.FunctionalDerivative
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ReciprocalResidue.lean -/
 noncomputable section

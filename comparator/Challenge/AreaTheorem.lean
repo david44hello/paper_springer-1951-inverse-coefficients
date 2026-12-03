@@ -1,4 +1,9 @@
-import Challenge.OddTheorems
+module
+
+public import Challenge.OddTheorems
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/AreaTheorem.lean, Springer/AreaTwins.lean and Springer/AbstractClaims.lean -/
 noncomputable section

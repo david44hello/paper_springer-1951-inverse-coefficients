@@ -5,10 +5,15 @@ map and the comparisons with other bounds.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.SlitFamily
-import Springer.Growth
-import Springer.Consequences
-import Springer.ResidueRemarks
+module
+
+public import Springer.SlitFamily
+public import Springer.Growth
+public import Springer.Consequences
+public import Springer.ResidueRemarks
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Complex Finset

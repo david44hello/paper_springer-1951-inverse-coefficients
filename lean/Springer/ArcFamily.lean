@@ -4,8 +4,13 @@ coefficient and its largest value in the family.
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.LowCoefficients
-import Springer.PolynomialCoeff
+module
+
+public import Springer.LowCoefficients
+public import Springer.PolynomialCoeff
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Metric

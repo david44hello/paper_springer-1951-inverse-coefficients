@@ -3,9 +3,14 @@ Fourier pairing on circles and Green's formula in polar form, used for the area 
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.AreaLower
-import Springer.AreaLaurent
-import Springer.PolynomialCoeff
+module
+
+public import Springer.AreaLower
+public import Springer.AreaLaurent
+public import Springer.PolynomialCoeff
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 The area inequality for a polynomial of a map of the exterior class: if `P(g(z)) = Q(z) + H(1/z)` with `Q` a

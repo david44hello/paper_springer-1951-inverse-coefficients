@@ -1,4 +1,6 @@
-import Springer.HerglotzTime
+module
+
+public import Springer.HerglotzTime
 #check Springer.herglotz_taylor
 #print axioms Springer.herglotz_taylor
 #check Springer.herglotz_representation

@@ -1,6 +1,11 @@
-import Springer.ComparisonInduction
-import Springer.ShiftedKernel
-import Springer.FunctionalEvolution
+module
+
+public import Springer.ComparisonInduction
+public import Springer.ShiftedKernel
+public import Springer.FunctionalEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Complex PowerSeries

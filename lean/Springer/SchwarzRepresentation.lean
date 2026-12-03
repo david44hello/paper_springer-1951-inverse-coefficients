@@ -1,4 +1,9 @@
-import Springer.Basic
+module
+
+public import Springer.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Complex Real Set Metric MeasureTheory Filter
 open scoped Topology

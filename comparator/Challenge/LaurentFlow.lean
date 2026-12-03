@@ -1,5 +1,10 @@
-import Challenge.TimeChange
-import Challenge.Basic
+module
+
+public import Challenge.TimeChange
+public import Challenge.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/LaurentFlow.lean -/
 noncomputable section

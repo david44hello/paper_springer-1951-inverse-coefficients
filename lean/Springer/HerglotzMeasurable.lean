@@ -1,4 +1,9 @@
-import Springer.Basic
+module
+
+public import Springer.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Set Filter MeasureTheory Complex
 open scoped Topology ComplexConjugate

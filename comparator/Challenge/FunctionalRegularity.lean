@@ -1,4 +1,9 @@
-import Challenge.ModelSeries
+module
+
+public import Challenge.ModelSeries
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/FunctionalRegularity.lean -/
 noncomputable section

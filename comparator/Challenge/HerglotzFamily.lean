@@ -1,4 +1,9 @@
-import Challenge.HerglotzCoefficients
+module
+
+public import Challenge.HerglotzCoefficients
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/HerglotzFamily.lean -/
 noncomputable section

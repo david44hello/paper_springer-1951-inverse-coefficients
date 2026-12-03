@@ -1,4 +1,9 @@
-import Springer.OddConclusions
+module
+
+public import Springer.OddConclusions
+
+set_option backward.proofsInPublic true
+@[expose] public section
 noncomputable section
 open Finset Set MeasureTheory
 namespace Springer

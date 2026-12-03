@@ -5,10 +5,15 @@ odd-Laurent area inequality at a conjugate pair of omitted boundary values of di
 Author: Dave Goel
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Springer.KubotaFifthArea
-import Springer.SchoberFifth
-import Springer.Dilation
-import Springer.CoefficientBounds
+module
+
+public import Springer.KubotaFifthArea
+public import Springer.SchoberFifth
+public import Springer.Dilation
+public import Springer.CoefficientBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex MeasureTheory Metric Finset Polynomial

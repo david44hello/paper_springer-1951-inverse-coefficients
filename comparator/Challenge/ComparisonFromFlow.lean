@@ -1,11 +1,16 @@
-import Challenge.ComparisonStep
-import Challenge.DiskConsequences
-import Challenge.Comparison
-import Challenge.ReciprocalResidue
-import Challenge.ModelSeries
-import Challenge.FunctionalDerivative
-import Challenge.FunctionalRegularity
-import Challenge.FunctionalEvolution
+module
+
+public import Challenge.ComparisonStep
+public import Challenge.DiskConsequences
+public import Challenge.Comparison
+public import Challenge.ReciprocalResidue
+public import Challenge.ModelSeries
+public import Challenge.FunctionalDerivative
+public import Challenge.FunctionalRegularity
+public import Challenge.FunctionalEvolution
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /- Frozen input: Springer/ComparisonFromFlow.lean -/
 noncomputable section

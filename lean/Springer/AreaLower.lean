@@ -1,4 +1,9 @@
-import Springer.AreaLaurent
+module
+
+public import Springer.AreaLaurent
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Complex Finset MeasureTheory
