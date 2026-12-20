@@ -1,0 +1,68 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We write $\D=\{|z|<1\}$ and $\T=\{|z|=1\}$. For a formal Laurent series in $w$ that contains only
+finitely many positive powers of $w$, $\res$ denotes its coefficient of $w^{-1}$. For a formal power
+series in $x$, $\cf{m}$ denotes its coefficient of $x^m$. We denote by $\mm$ the set of formal series
+$H=\sum_{j\ge1}h_jw^{-j}$ with complex coefficients, and we call $H\in\mm$ \emph{odd} if $h_j=0$ for all even $j$.
+A \emph{random sign with mean $\omega$}, where $-1\le\omega\le1$, is a random variable $\chi$ that takes the value $1$
+with probability $\frac{1+\omega}{2}$ and the value $-1$ with probability $\frac{1-\omega}{2}$. Thus
+$\E_\chi\,f(\chi)=\frac{1+\omega}{2}f(1)+\frac{1-\omega}{2}f(-1)$ for every function $f$ on $\{1,-1\}$.
+
+We shall use the area theorem \cite[\S2.2]{Duren}: every $g\in\Sig$ satisfies
+\begin{equation}\label{eq:area}
+\sum_{k=1}^{\infty}k|b_k|^2\le1 .
+\end{equation}
+In particular $|b_1|\le1$, and $|b_1|=1$ forces $b_k=0$ for all $k\ge2$, that is, $g(z)=z+b_1/z$.
+
+\subsection{Two families of series}\label{subsec:two}
+For a complex number $\tau$ let
+\begin{equation}\label{eq:S}
+S_\tau(w)=\frac{w-\sqrt{w^2-4\tau}}{2}=\sum_{m=0}^{\infty}\cat_m\,\tau^{m+1}w^{-(2m+1)},
+\end{equation}
+where the square root is the branch that behaves like $w$ at infinity. The expansion is the generating function of the
+Catalan numbers. The series $S_\tau$ is the solution in $\mm$ of the quadratic equation $S(w-S)=\tau$. Since
+$w-S_\tau(w)$ is the inverse of $z\mapsto z+\tau/z$ near infinity, the inverse coefficients of
+\begin{equation}\label{eq:slitcoef}
+g(z)=z+\frac{b_1}{z}\qquad\text{are}\qquad B_{2m+1}=-\cat_m\,b_1^{m+1},\quad B_{2m}=0 .
+\end{equation}
+This proves the last assertion of Theorem~\ref{thm:odd}. We shall also use the series
+\begin{equation}\label{eq:F}
+F_\tau(w)=w-\sqrt{w^2-2\tau}=\sum_{m=0}^{\infty}2^{-m}\cat_m\,\tau^{m+1}w^{-(2m+1)} ,
+\end{equation}
+whose expansion follows from \eqref{eq:S} because $F_\tau=2S_{\tau/2}$. Both $S_\tau$ and $F_\tau$ are odd elements
+of~$\mm$. Differentiating the relations $S(w-S)=\tau$ and $(w-F)^2=w^2-2\tau$ gives
+\begin{equation}\label{eq:SFder}
+\frac{\partial S_\tau}{\partial\tau}=\frac{1}{w-2S_\tau},\qquad
+\frac{\partial S_\tau}{\partial w}=-\frac{S_\tau}{w-2S_\tau},\qquad
+\frac{\partial F_\tau}{\partial\tau}=\frac{1}{w-F_\tau}.
+\end{equation}
+
+\subsection{Loewner's parametric representation}
+We need the following classical consequence of Loewner's theory~\cite{Loewner}; see
+\cite[Chapter~6]{Pommerenke} and \cite[Theorem~B]{Gumenyuk}, which refers to
+\cite[Problem~3, p.~164]{Pommerenke}. In \cite{Gumenyuk}, Theorem~B gives the
+family $\varphi_\ell$, with the time parameter $\ell/\ell_0\in[0,1]$, and Section~2.2 there recalls why such a family
+satisfies a differential equation of the form \eqref{eq:loewner}.
+
+\begin{theorem}[Loewner, Kufarev, Pommerenke]\label{thm:loewner}
+Let $\psi:\D\to\D$ be analytic and univalent, with $\psi(0)=0$ and $\psi'(0)=\rho\in(0,1)$, and put $\ell_0=\log(1/\rho)$.
+Then there is a function $p:\D\times[0,\ell_0]\to\C$ such that $p(\zeta,\cdot)$ is measurable for every $\zeta\in\D$,
+and $p(\cdot,\ell)$ is analytic with $\re p(\cdot,\ell)>0$ and $p(0,\ell)=1$ for almost every $\ell$, with the following
+property. For every $\zeta\in\D$ the initial value problem
+\begin{equation}\label{eq:loewner}
+\frac{d}{d\ell}\varphi_\ell(\zeta)=-\varphi_\ell(\zeta)\,p\bigl(\varphi_\ell(\zeta),\ell\bigr),\qquad\varphi_0(\zeta)=\zeta,
+\end{equation}
+has a unique absolutely continuous solution on $[0,\ell_0]$, each $\varphi_\ell$ is a univalent map of $\D$ into itself
+with $\varphi_\ell(0)=0$ and $\varphi_\ell'(0)=e^{-\ell}$, and $\varphi_{\ell_0}=\psi$.
+\end{theorem}
+
+By the Herglotz representation, for almost every $\ell$ there is a Borel probability measure $\mu_\ell$ on $\T$ with
+\begin{equation}\label{eq:herglotz}
+p(\zeta,\ell)=\int_{\T}\frac{1+\xi\zeta}{1-\xi\zeta}\,d\mu_\ell(\xi)\qquad(\zeta\in\D).
+\end{equation}
+The moments $\int\xi^k\,d\mu_\ell$ with $k\ge1$ are, up to a factor $2$, the Taylor coefficients of $p(\cdot,\ell)$,
+and those with $k\le-1$ are their complex conjugates. They are therefore measurable functions
+of $\ell$. Since every continuous function $f$ on $\T$ is a uniform limit of trigonometric polynomials,
+$\ell\mapsto\int f\,d\mu_\ell$ is measurable for every such $f$.
+

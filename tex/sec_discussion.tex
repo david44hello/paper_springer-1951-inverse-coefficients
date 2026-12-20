@@ -1,0 +1,83 @@
+\section{Discussion}\label{sec:discussion}
+
+Springer's conjecture thus holds at every odd order and, by the classical theorem of Schiffer and Golusin, at
+order two. It fails at every even order $n\ge4$: by~\cite{CSS,Kuznetsov} when $n+1$ is not divisible by~$3$, and by
+the explicit functions of Theorem~\ref{thm:even} in every case. At odd orders the inverse coefficient $B_{2m+1}$ lies in the disk
+\eqref{eq:disk}, which touches the circle $|B_{2m+1}|=\cat_m$ only when $|b_1|=1$.
+
+The bound $|B_{2m+1}|\le\cat_m-2^{-m}\cat_m(1-|b_1|^{m+1})$ that follows from Theorem~\ref{thm:disk} is weaker than
+bounds in terms of $|b_1|$ that are contained in earlier proofs. Schober's first paper \cite[pp.~114--115]{Schober77} has $|B_5|\le1+|b_1|^2$,
+$|B_7|\le\frac32+\frac72|b_1|^2$, $|B_9|\le7+7|b_1|^2$ and similar bounds for $B_{11}$ and $B_{13}$. Schober's second
+paper \cite[pp.~414--418]{Schober79} has, in the full class, $|B_9|\le4+9|b_1|^2+|b_1|^4$ and, from its
+inequality~(9) with $k=1$, $|B_{15}|\le\frac{2467}{6}+\frac{107}{6}|b_1|^2$, which for $|b_1|<1$ is smaller than the
+bound $|B_{15}|\le415+14|b_1|^2$ of Ren \cite[Chinese original, p.~195]{Ren80}. Each of these bounds is smaller than the bound for
+$|B_{2m+1}|$ obtained from \eqref{eq:disk}, for every $|b_1|<1$, and by the triangle inequality they
+imply \eqref{eq:disk} for these $m$ when $|b_1|$ is below a threshold depending on $m$ (for $m=2$, when
+$|b_1|\le(\sqrt5-1)/2$). Bounds of this kind also appear in, or follow from, the four notes
+\cite{Xiao,Wang83,WangYang,YangN16} on the orders $23$, $25$, $29$ and $31$. At the orders $23$ and $31$ the bound
+obtained from \eqref{eq:disk} is the smaller one for every $|b_1|<1$. At the order $29$ the earlier bound is the
+smaller one for every $|b_1|<1$, and at the order $25$ it is the smaller one when $|b_1|\le0.72$ and the larger
+one when $0.73\le|b_1|<1$. For $m\ge17$ we know of no earlier bound in
+terms of $b_1$ in the full class. The paper~\cite{Gao} treats $m=17$ when $b_2=0$.
+
+Theorem~\ref{thm:odd} answers the part of Problem~6.4 of \cite{HL} that concerns the inverse coefficients of odd
+order. Problem~6.6 of \cite{HL} asks for the orders of magnitude of the inverse coefficients. At the odd orders the
+maxima are the numbers in Springer's formula \cite[(95)]{Springer}, and with $N=m+1$ we have
+\begin{equation}\label{eq:asymp}
+\max_{g\in\Sig}|B_{2N-1}|=\frac{(2N-2)!}{N!\,(N-1)!}\sim\frac{2^{2N-2}}{\sqrt{\pi N^{3}}}\qquad(N\to\infty),
+\end{equation}
+because $(2N-2)!/(N!\,(N-1)!)=\frac1N\binom{2N-2}{N-1}$ and $\binom{2k}{k}\sim4^k/\sqrt{\pi k}$.
+Springer's formula~(96), obtained by applying Stirling's formula to the factorials in~(95), contains an
+extraneous factor $e$ on the right-hand side. For $N=10$, for example, the number in~(95) is $4862$, the asymptotic
+expression in \eqref{eq:asymp} is about $4677$, whereas Springer's formula~(96) gives about $12713$. Problem~6.6 of
+\cite{HL} states a lower bound with the right-hand side of~(96): it says that
+$|B_{2N-1}|>(1-\varepsilon)\,2^{2N-2}e/\sqrt{\pi N^3}$ is possible for all sufficiently large $N$. With the
+factor $e$ removed, the statement follows from $g(z)=z+1/z$ and \eqref{eq:asymp}, and Theorem~\ref{thm:odd} shows
+that the constant cannot be improved.
+
+For even $n$, Theorem~\ref{thm:even}(b) gives a lower bound of the order $2^nn^{-3/2}$ for $\sup_{g\in\Sig}|B_n|$,
+whereas Springer's estimate $|B_n|\le2^n/n$ \cite[(94)]{Springer} holds for every $n$ and is larger by a factor of
+the order $\sqrt n$. Subsequent work by Li~\cite[Theorem~8 and Section~2]{Li26} used the circular-arc construction of
+Section~\ref{sec:even} to establish the sharp asymptotic
+$\sup_{g\in\Sig}|B_{2m}|\sim\frac{1}{2m}\binom{2m}{m}\sim\frac{4^m}{2\sqrt{\pi}\,m^{3/2}}$ as $m\to\infty$, and to
+construct an explicit counterexample to Pommerenke's mean-modulus inequality for functions in $\Sig$ omitting the
+origin. Earlier, Baernstein and Schober~\cite{BaernsteinSchober} deduced
+Loewner's bounds from estimates of integral means and obtained, by the same method, sharp bounds for the inverse
+coefficients of meromorphic univalent functions in the unit disk with a pole at a prescribed point. For the class
+$\Sig$ they give no bound and describe Springer's problem as one that ``remains open''
+\cite[p.~78]{BaernsteinSchober}.
+
+Several natural questions remain.
+\begin{enumerate}
+\item[(1)] \emph{Even orders.} What is the exact maximum of $|B_n|$ over $\Sig$ for fixed even $n\ge4$, and which
+functions attain it? While~\cite{Li26} settles the leading asymptotic as $n\to\infty$, the exact value and extremal
+maps remain open at every fixed even order.
+Already for $n=4$ we do not know the maximum;
+the circular arc maps give $|B_4|=\kappa(1-\kappa^2)\,|3-4\kappa^2|$, which is about $0.794$ for $\kappa\approx0.413$
+(Remark~\ref{rem:arcmax}).
+\item[(2)] \emph{The exact region at odd orders.} What is the exact range of $B_{2m+1}$ over the functions $g\in\Sig$ with
+a prescribed first coefficient $b_1$? Theorem~\ref{thm:disk} places this range in a disk with center
+$-2^{-m}\cat_m b_1^{m+1}$ and radius $(1-2^{-m})\cat_m$, which is not the exact range in general. For example, for $m=2$
+and $b_1=0$ we have $B_5=-(b_5+2b_2^2)$, and the Grunsky inequality $|b_5+b_2^2|\le\frac13$ together with
+$|b_2|\le\frac23$ gives $|B_5|\le\frac79$, whereas \eqref{eq:disk} gives $\frac32$ and Schober's bound
+$1+|b_1|^2$ \cite[p.~114]{Schober77} gives $1$. The bound $\frac79$ is attained by the
+three-slit map $g_3$, and the functions $e^{i\alpha}g_3(Re^{-i\alpha}z)/R$ with $R\ge1$ and $\alpha$ real, together
+with the identity map, show that the exact range is the closed disk of radius $\frac79$.
+\item[(3)] \emph{Omitted disks and quasiconformal extensions.} For functions $g\in\Sig$ that omit the closed disk with
+center $w_0$ and radius $\rho$, Remark~\ref{rem:disk} improves \eqref{eq:disk}. For $w_0=0$ the sharp
+bounds of the first odd inverse coefficients are known. Let $g_\rho$ be the map defined by
+$g_\rho+\rho^2/g_\rho=z+1/z$, which maps $\ext$ onto the exterior of the disk $|w|\le\rho$ minus two radial slits.
+Tammi~\cite{Tammi88} proved that, among the functions in $\Sig$ that omit this disk, $g_\rho$ maximizes $|B_1|$,
+$|B_3|$ and $|B_5|$ for every $\rho$, $|B_7|$ at least for $\rho\le0.8569$, and $|B_9|$ at least for
+$\rho\le0.7689$. For $g_\rho$ one finds $|B_3|=1-\rho^2$ and $|B_5|=(1-\rho^2)(2-\rho^2)$. For $g_\rho$, equality holds in Remark~\ref{rem:disk} when $m=1$ but not when $m=2$; at $m=2$ the sharp bound
+of $|B_5|$ is Tammi's. Tammi also showed that $|B_2|$ is maximized by the corresponding map with three slits. What are
+the sharp bounds for the remaining orders and radii, for $w_0\ne0$, and in terms of $b_1$? In a different normalization, where the omitted disk is centered at the origin and the constant
+term of the function is left free, Siejka and Tammi~\cite{SiejkaTammi} determined the sharp bounds for all inverse
+coefficients, extending the theorem of Bazilevich~\cite[p.~692]{Bazilevich} and Netanyahu~\cite{Netanyahu} on
+non-vanishing functions (see also
+Siejka~\cite{Siejka86,Siejka87}). Since a translation
+changes the inverse coefficients, their bounds do not apply directly to the class $\Sig$. Schober~\cite{Schober79}
+obtained bounds for $B_3,\ldots,B_{15}$ in the subclasses of functions with a $k$-quasiconformal extension, where
+$0<k<1$ (the case $k=1$ is the full class). Does the
+method of this paper yield sharp bounds in these subclasses for every odd order?
+\end{enumerate}

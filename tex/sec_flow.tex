@@ -1,0 +1,91 @@
+\section{An evolution equation at infinity}\label{sec:flow}
+
+Let $g\in\Sig$, and suppose that $g$ \emph{omits a closed disk}: there are $w_0\in\C$ and $\rho\in(0,1)$ such that
+$|g(z)-w_0|>\rho$ for all $z\in\ext$. We put $s=\rho^2$. The next lemma, illustrated in Figure~\ref{fig:flow}, connects the translation $w\mapsto w-w_0$ with the
+inverse function $G$ by a family of maps $Y_t$.
+
+\begin{lemma}\label{lem:flow}
+Under these assumptions there exist a number $R_0>0$, functions $Y_t$ $(s\le t\le1)$ analytic in $R_0<|w|<\infty$
+with expansions
+\begin{equation}\label{eq:Y}
+Y_t(w)=w+P(t)-H_t(w),\qquad H_t(w)=\sum_{j=1}^{\infty}h_j(t)w^{-j},
+\end{equation}
+and Borel probability measures $\mu_t$ on $\T$ $(s\le t\le1)$, such that the following holds.
+\begin{enumerate}
+\item[(i)] $Y_s(w)=w-w_0$ and $Y_1=G$; thus $P(s)=-w_0$, $H_s=0$, $P(1)=0$ and $h_j(1)=-B_j$ for all $j\ge1$.
+\item[(ii)] The functions $P$ and $h_j$ $(j\ge1)$ are absolutely continuous on $[s,1]$, and for every continuous function
+$f$ on $\T$ the function $t\mapsto\int f\,d\mu_t$ is measurable.
+\item[(iii)] For almost every $t\in[s,1]$,
+\begin{equation}\label{eq:flow}
+P'(t)=-\frac{1}{\sqrt t}\int_{\T}\xi\,d\mu_t(\xi),\qquad
+\frac{\partial H_t}{\partial t}=\int_{\T}\frac{\xi^2}{w-H_t-a_t(\xi)}\,d\mu_t(\xi),\qquad a_t(\xi)=\sqrt t\,\xi-P(t),
+\end{equation}
+where the second equation is understood coefficientwise in powers of $1/w$.
+\end{enumerate}
+\end{lemma}
+
+In \eqref{eq:flow}, the reciprocal is the series
+$1/(w-H-a)=\sum_{k\ge0}(H+a)^kw^{-k-1}$. Hence its coefficient of $w^{-j}$ is a polynomial in $a$ and
+$h_1,\ldots,h_{j-1}$, and its coefficient of $w^{-1}$ is $1$. In particular the first coefficient $h_1(t)$ satisfies
+\begin{equation}\label{eq:q}
+h_1'(t)=\int_{\T}\xi^2\,d\mu_t(\xi),\qquad h_1(s)=0,\qquad h_1(1)=-B_1=b_1 .
+\end{equation}
+
+\input{fig_flow}
+
+\begin{proof}
+The function $\psi(\zeta)=\rho/(g(1/\zeta)-w_0)$ is analytic and univalent in $\D$, satisfies $|\psi|<1$ because
+$|g-w_0|>\rho$ in $\ext$, and has the expansion $\psi(\zeta)=\rho\zeta+O(\zeta^2)$ at the origin. Let $p$, $\varphi_\ell$ and $\mu_\ell$ be as in
+Theorem~\ref{thm:loewner} and \eqref{eq:herglotz}, with $\ell_0=\log(1/\rho)$. As $\ell$ runs from $\ell_0$ down to $0$, the number $t=e^{-2\ell}$ runs from $s$ up
+to $1$. We change the parameter to
+$t=e^{-2\ell}\in[s,1]$, write $\mu_t$ for the measure $\mu_\ell$ with $\ell=-\frac12\log t$ (on the exceptional null
+set, where $\mu_\ell$ is not defined, we put $\mu_t=\delta_1$), and define
+\[
+Y_t(w)=\frac{\sqrt t}{\varphi_\ell\bigl(1/G(w)\bigr)} .
+\]
+This formula defines a conformal map of $g(\ext)$ into $\{|y|>\sqrt t\}$, because $\varphi_\ell$ is univalent, maps
+$\D$ into itself and vanishes only at the origin. Below we use only its expansion at infinity.
+Since $\varphi_\ell(\zeta)=e^{-\ell}\zeta+O(\zeta^2)$ and $1/G(w)=w^{-1}+O(w^{-3})$, the function $Y_t$ is analytic near
+infinity with $Y_t(w)=w+O(1)$. This gives the expansion \eqref{eq:Y}. For $t=1$ we have $\varphi_0(\zeta)=\zeta$ and
+$Y_1=G$. For $t=s$ we have $\varphi_{\ell_0}=\psi$ and $g(G(w))=w$, so $\psi(1/G(w))=\rho/(w-w_0)$ and $Y_s(w)=w-w_0$. This proves~(i).
+
+To prove (iii) fix $w$ and write $\varphi=\varphi_\ell(1/G(w))$, so that $Y_t=\sqrt t/\varphi$. By \eqref{eq:loewner} and
+\eqref{eq:herglotz}, and because $d\sqrt t/d\ell=-\sqrt t$,
+\[
+\frac{\partial Y_t}{\partial\ell}=-\frac{\sqrt t}{\varphi}+\frac{\sqrt t}{\varphi}\int_\T\frac{1+\xi\varphi}{1-\xi\varphi}\,d\mu_t(\xi)
+=Y_t\int_\T\frac{2\xi\varphi}{1-\xi\varphi}\,d\mu_t(\xi)=2\sqrt t\int_\T\frac{\xi\,Y_t}{Y_t-\sqrt t\,\xi}\,d\mu_t(\xi).
+\]
+Since $dt/d\ell=-2t$ and $Y/(Y-\sqrt t\,\xi)=1+\sqrt t\,\xi/(Y-\sqrt t\,\xi)$, this gives, for almost every $t$,
+\begin{equation}\label{eq:Yt}
+\frac{\partial Y_t}{\partial t}=-\int_\T\Bigl(\frac{\xi}{\sqrt t}+\frac{\xi^2}{Y_t-\sqrt t\,\xi}\Bigr)d\mu_t(\xi).
+\end{equation}
+Inserting $Y_t=w+P-H_t$ and comparing the constant terms and the terms of negative order in $w$, we obtain \eqref{eq:flow}.
+
+It remains to justify the passage to coefficients and to prove (ii). The functions $\varphi_\ell/e^{-\ell}$ are univalent in
+$\D$ and normalized at the origin, so the Koebe distortion theorem gives $|\varphi_\ell(\zeta)|\ge\rho|\zeta|/4$ for all
+$\ell\in[0,\ell_0]$. Since $g(\ext)$ contains a neighborhood of infinity, we can fix $R_1$ such that the set $\{|w|\ge R_1\}$ lies in
+$g(\ext)$, where $G$ is analytic and $1/G(w)\in\D$. Then $Y_t(w)-w$ is analytic in $|w|\ge R_1$,
+including the point at infinity, and bounded on the circle $|w|=R_1$ uniformly in $t$. By the maximum principle
+there is $M$ with $|Y_t(w)-w|\le M$ for all $|w|\ge R_1$ and all $t\in[s,1]$. We choose $R_0>\max(R_1,2M+2)$. Then $|Y_t(w)-\sqrt t\,\xi|\ge R_0-M-1$
+on $|w|=R_0$, so the right-hand side of \eqref{eq:Yt} is bounded on this circle, uniformly in~$t$. For each
+fixed $w$ on this circle, $t\mapsto Y_t(w)$ is absolutely continuous, by \eqref{eq:loewner} and because $\varphi_\ell$
+does not vanish at $1/G(w)$. Hence $Y_t(w)-Y_s(w)$ is the integral over $[s,t]$ of the right-hand side of \eqref{eq:Yt}.
+For almost every $t$ this right-hand side equals $-\frac{Y_t}{2t}\bigl(p(\sqrt t/Y_t,\ell)-1\bigr)$, by \eqref{eq:herglotz}.
+It is measurable in $t$ for fixed $w$, because $p(\zeta,\ell)$ is measurable in $\ell$ and analytic in $\zeta$ and
+$\ell\mapsto\varphi_\ell(1/G(w))$ is continuous. It is continuous in $w$, hence jointly measurable.
+The coefficients $P(t)$ and $h_j(t)$ are Cauchy integrals of $Y_t$ over the circle. Taking Cauchy integrals of this
+identity and using Fubini's theorem, we see that each coefficient is Lipschitz in $t$ and that its derivative is, for
+almost every $t$, the corresponding Cauchy integral of the right-hand side of \eqref{eq:Yt}. Since there are countably
+many coefficients, one null set of values of $t$ serves for all of them. On $|w|=R_0$ the expansion of
+$1/(Y_t-\sqrt t\,\xi)$ in powers of $1/w$ converges uniformly in $\xi\in\T$, so these integrals are the coefficients
+displayed in \eqref{eq:flow}. The measurability in (ii) was noted after \eqref{eq:herglotz}.
+\end{proof}
+
+\begin{remark}\label{rem:slitflow}
+The evolution that leads to the slit map is the following. If $\mu_t=\frac12(\delta_1+\delta_{-1})$ for all
+$t$, then $P'=0$, and a short computation with \eqref{eq:SFder} shows that $P\equiv0$ and $H_t=S_t$ solve
+\eqref{eq:flow}. Here the map $Y_t=w-S_t$ is the inverse of $z+t/z$. It maps the complement of the segment
+$[-2\sqrt t,2\sqrt t]$ onto $\{|y|>\sqrt t\}$. This solution does not start from $H_s=0$, since $S_s\ne0$. In
+Section~\ref{sec:compare} every evolution \eqref{eq:flow} with $H_s=0$ will be compared with it.
+\end{remark}
+

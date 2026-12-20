@@ -1,0 +1,60 @@
+\section{Even orders}\label{sec:even}
+
+In this section we prove Theorem~\ref{thm:even}. The proof is elementary and does not use the earlier results
+for the even orders with $q\ge5$ \cite{CSS,Kuznetsov} that are described in Section~\ref{subsec:even}. Recall that
+$nB_n$ is the coefficient of $z^{-1}$ in $-g(z)^n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}(a)]
+Let $0<\kappa<1$ and $g(z)=z-(1-\kappa^2)/(z-\kappa)$. For $\kappa=\frac12$ this is the function in the statement.
+If $g(z)=g(z')$ with $z\ne z'$, then $(z-\kappa)(z'-\kappa)=-(1-\kappa^2)$, that is, $z'=(\kappa z-1)/(z-\kappa)$. Since
+$|z-\kappa|^2-|\kappa z-1|^2=(1-\kappa^2)(|z|^2-1)$, the point $z'$ lies in $\D$ whenever $z\in\ext$, and in $\T$ whenever
+$z\in\T$. Hence $g$ is univalent in $\ext$, and $g(\ext)$ does not meet $g(\T)$. Conversely, let $w\in\C\setminus g(\T)$.
+The equation $g(z)=w$ reads $(z-\kappa)^2+(\kappa-w)(z-\kappa)=1-\kappa^2$. The product of the values of $z-\kappa$ at its two
+roots is $-(1-\kappa^2)\ne0$, so neither root is the pole $\kappa$, and the roots are a point $z$ and the point
+$z'=(\kappa z-1)/(z-\kappa)$. Neither root lies on $\T$, so by the identity above exactly one of them lies in $\ext$. Thus
+$g(\ext)=\C\setminus g(\T)$. The expansion of $g$ is $g(z)=z-(1-\kappa^2)\sum_{k\ge1}\kappa^{k-1}z^{-k}$, so $g\in\Sig$ with
+$b_k=-(1-\kappa^2)\kappa^{k-1}$. The two critical points $z=\kappa\pm i\sqrt{1-\kappa^2}$ of $g$ lie on $\T$. Since
+$g(z)-(1-\kappa^2)/\kappa=z(\kappa z-1)/(\kappa(z-\kappa))$ has modulus $1/\kappa$ on $\T$, the function $g$
+maps $\T$ onto an arc of the circle with center $(1-\kappa^2)/\kappa$ and radius $1/\kappa$, covering each endpoint
+once and every other point of the arc twice (Figure~\ref{fig:domains}(d)). From $B_4=-(b_4+3b_1b_2)$ we obtain
+\begin{equation}\label{eq:arcB4}
+-B_4=-(1-\kappa^2)\kappa^3+3(1-\kappa^2)^2\kappa=\kappa(1-\kappa^2)(3-4\kappa^2),
+\end{equation}
+which equals $\frac34$ for $\kappa=\frac12$. On the other hand, for $n=4$ we have $q=5$ and $k=1$, so
+$\sigma_4={\frac14\binom{8/5}{1}=\frac25}$.
+\end{proof}
+
+\begin{remark}\label{rem:arcmax}
+The value $\frac34$ is not the largest in this family. The right-hand side of \eqref{eq:arcB4} is largest for
+$\kappa^2=(21-\sqrt{201})/40$, that is, $\kappa=0.4129\ldots$, where it equals $0.7939\ldots$. We do not know whether
+this is the maximum of $|B_4|$ over $\Sig$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}(b)]
+Let $m\ge3$ and $g(z)=z+\beta z^{-1}+\gamma z^{-2}$ with $\beta=1-\frac1m$ and $\gamma=\frac1{2m}$. For distinct
+$z,z'\in\ext$,
+\[
+\frac{g(z)-g(z')}{z-z'}=1-\frac{\beta}{zz'}-\frac{\gamma(z+z')}{z^2z'^2},
+\]
+and the two subtracted terms have moduli less than $\beta$ and $2\gamma$. Since $\beta+2\gamma=1$, the quotient does not
+vanish, and $g\in\Sig$. Since all coefficients of $g$ are non-negative, every term in the expansion of $g(z)^{2m}$ has a
+non-negative coefficient. The terms that consist of $m$ factors $z$, $m-1$ factors $\beta z^{-1}$ and one factor $\gamma z^{-2}$
+contribute $\frac{(2m)!}{m!\,(m-1)!}\beta^{m-1}\gamma\,z^{-1}=\binom{2m-1}{m}\beta^{m-1}z^{-1}$. Hence
+\begin{equation}\label{eq:evenlower}
+2m\,|B_{2m}|\ \ge\ \binom{2m-1}{m}\Bigl(1-\frac1m\Bigr)^{m-1}=\frac12\binom{2m}{m}\Bigl(1-\frac1m\Bigr)^{m-1}
+>\frac16\binom{2m}{m},
+\end{equation}
+because $(1-\frac1m)^{-(m-1)}=(1+\frac1{m-1})^{m-1}<e<3$. This is the first inequality in (b).
+
+To compare with $\sigma_{2m}$, let $q\ge3$ be the least prime divisor of $2m+1$ and $k=(2m+1)/q$. Then
+$4m/q=2k-2/q$ lies between $k-1$ and $2k$, and $\binom{x}{k}$ increases with $x$ for $x\ge k-1$, so
+\[
+2m\,\sigma_{2m}=\binom{2k-2/q}{k}<\binom{2k}{k}.
+\]
+Suppose first that $m\ne4$. Then $m-k\ge2$. Indeed, for $m=3$ we have $q=7$ and $k=1$, and for $m\ge5$ we have
+$m-k\ge m-\frac{2m+1}{3}=\frac{m-1}{3}>1$, and $m-k$ is an integer. Since $\binom{2l}{l}/\binom{2l-2}{l-1}=4-\frac2l\ge3$ for $l\ge2$, applying this for $l=k+1,\ldots,m$ we get
+$\binom{2m}{m}\ge9\binom{2k}{k}$, and \eqref{eq:evenlower} gives $2m|B_{2m}|>\frac32\binom{2k}{k}>2m\,\sigma_{2m}$.
+For $m=4$ we have $q=3$ and $k=3$, so $\sigma_8=\frac18\binom{16/3}{3}=\frac{130}{81}$, while \eqref{eq:evenlower} gives
+$|B_8|\ge\frac{35}{8}\bigl(\frac34\bigr)^3=\frac{945}{512}>\frac{130}{81}$.
+\end{proof}
+

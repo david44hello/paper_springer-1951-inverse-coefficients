@@ -1,10 +1,28 @@
 # Springer's 1951 conjecture on inverse coefficients of meromorphic univalent functions
 
-The paper: https://doi.org/10.5281/zenodo.24458897
+Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-What is in this repository:
+## Paper & Registry (v4, December 20, 2026)
 
-- [lean/](lean/) - the Lean 4 formalization of the paper's three main theorems. Its README says what is proved, what it takes as given, and how to verify it.
-- [comparator/](comparator/) - the Lean statements with their proofs left out, and the setup that checks that the proof in lean/ proves exactly these statements. Its README gives the one command.
+- **Paper (v4, 21 pages):** [paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf](paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf)
+- **Public LaTeX source (v4):** [tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex](tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex)
+- **Hexagon:** https://hexagonmath.org/2611.00925
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24458897
+- **Zenodo (v4):** https://doi.org/10.5281/zenodo.25457730
+- **Palomar Registry (`PALOMAR-2026-12-03-000118` v1):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000118&version=1 (anchored at tag [`v3.03`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.03/lean), covering 16 core targets of Theorems 1.2–1.4)
+- **Cryptographic timestamp proofs:** [timestamps](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/main/timestamps)
 
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Version v4 standardizes the front-page Lean verification wording and public chronology; the mathematics and Lean 4 formalization are unchanged. All 30 compared declarations are preserved at immutable tag [`v3.01`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean).
+
+## What is in this repository
+
+- `paper/` — frozen PDF of the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf`, v4, 21 pages).
+- `tex/` — public LaTeX source for the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex`, sections, and figures).
+- [lean/](lean/) — the Lean 4 formalization of the paper's three main theorems (pinned at tag [`v3.01`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean)). Its README says what is proved and how to verify it.
+- [comparator/](comparator/) — the Lean statements with their proofs left out, and the setup that checks that the proof in `lean/` proves exactly these statements. Its README gives the one command.
+- `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
+
+## Licensing
+
+- `paper/` and `tex/`: Copyright (C) Dave Goel 2026–present. All rights reserved.
+- `lean/` and `comparator/`: Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).

@@ -1,0 +1,94 @@
+\section{A family of residues}\label{sec:residue}
+
+The coefficients of $H\in\mm$ are collected in the exponential generating function
+$\res\bigl(e^{xw}H\bigr)=\sum_{m\ge0}h_{m+1}x^m/m!$. Along the evolution \eqref{eq:flow} its derivative involves the
+residue of $e^{xw}/(w-H-a)$, which depends nonlinearly on the coefficients of $H$. For example, for $a=0$ and $H=h_1/w$ it equals
+$\sum_{k\ge0}h_1^kx^{2k}/(2k)!$. To obtain a linear evolution we enlarge the family of functionals. The derivative of
+$\res(e^{xw}H)$ in a direction $L$ is $\res(e^{xw}L)$. In this derivative we replace $xw$ by $uxw+(1-u)xH$, with a
+parameter $u\in[0,1]$. The functional $K_u$ of Definition~\ref{def:K} below vanishes at $H=0$, and its derivative in a
+direction $L$ is $\res(e^{uxw+(1-u)xH}L)$.
+The reason for this choice is the identity $uxw+(1-u)xH=uxJ+uax+xH$ with $J=w-H-a$. In the direction $L=1/J$, the
+relation $(e^{uxJ}-1)/J=x\int_0^ue^{vxJ}\,dv$ removes the reciprocal, and what remains is an integral of residues of
+the same form, with $v$ in place of $u$.
+Lemma~\ref{lem:Kder} below expresses the derivative of
+each member of the resulting family through members of the same family, so that all of them can be followed
+together along the evolution.
+
+\begin{definition}\label{def:K}
+For $H\in\mm$ and $0\le u\le1$ let
+\begin{equation}\label{eq:K}
+K_u(H)=\res\Bigl(e^{uxw}\int_0^{H}e^{(1-u)x\eta}\,d\eta\Bigr)
+=\sum_{j,l\ge0}\frac{u^j(1-u)^l}{j!\,(l+1)!}\,\res\bigl(w^jH^{l+1}\bigr)\,x^{j+l},
+\end{equation}
+a formal power series in $x$. Here the integral stands for the series $\sum_{l\ge0}((1-u)x)^lH^{l+1}/(l+1)!$, and
+the residue is taken coefficientwise in $x$: each coefficient of a power of $x$ is a Laurent series in $w$ with only
+finitely many positive powers.
+\end{definition}
+
+Since $H^{l+1}$ begins with the power $w^{-(l+1)}$, the residue $\res(w^jH^{l+1})$ vanishes for $l>j$, and for $l\le j$
+it is a polynomial in $h_1,\ldots,h_{j+1}$ with non-negative integer coefficients. Hence $\cf{m}K_u(H)$ is a polynomial
+in $u$ and $h_1,\ldots,h_{m+1}$. For example,
+\[
+\cf0K_u(H)=h_1,\qquad\cf1K_u(H)=u\,h_2,\qquad\cf2K_u(H)=\tfrac12u^2h_3+\tfrac12u(1-u)h_1^2 .
+\]
+We record the properties of $K_u$ that will be used.
+
+\begin{lemma}\label{lem:Kbasic}
+Let $H\in\mm$ and $0\le u\le1$.
+\begin{enumerate}
+\item[(i)] $K_0(H)=h_1$ and $K_1(H)=\res(e^{xw}H)=\sum_{m\ge0}h_{m+1}x^m/m!$.
+\item[(ii)] $\res\bigl(e^{uxw+(1-u)xH}\bigr)=(1-u)\,x\,K_u(H)$.
+\item[(iii)] If $H$ is odd, then $K_u(H)$ contains only even powers of $x$.
+\item[(iv)] If $h_j\ge h_j^*\ge0$ for all $j$, where $H^*=\sum h_j^*w^{-j}$, then
+$\cf{m}K_u(H)\ge\cf{m}K_u(H^*)\ge0$ for all $m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (iv) are read off from \eqref{eq:K}. For (ii), note that $(1-u)x\int_0^H e^{(1-u)x\eta}d\eta=e^{(1-u)xH}-1$,
+and that $\res(e^{uxw})=0$ because $e^{uxw}$ contains no negative power of $w$. For (iii), if $H$ is odd then
+$w^jH^{l+1}$ contains only powers of $w$ of the parity of $j+l+1$, so its residue vanishes unless $j+l$ is even.
+\end{proof}
+
+For $L\in\mm$ we write
+\[
+\dd K_u(H)[L]=\frac{d}{d\varepsilon}K_u(H+\varepsilon L)\Big|_{\varepsilon=0}=\res\bigl(e^{uxw+(1-u)xH}\,L\bigr)
+\]
+for the derivative of $K_u$ at $H$ in the direction $L$. The next lemma shows that, in the direction of
+a reciprocal $1/(w-H-a)$, the derivative of $K_u$ is a linear expression in the residues $K_v(H)$ with $v\le u$.
+
+\begin{lemma}\label{lem:Kder}
+Let $H\in\mm$, $a\in\C$ and $0\le u\le1$. Then
+\begin{equation}\label{eq:Kder}
+\dd K_u(H)\Bigl[\frac{1}{w-H-a}\Bigr]=e^{uax}+x^2\int_0^u(1-v)\,e^{(u-v)ax}\,K_v(H)\,dv .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:Kshift}
+\dd K_u(H)\Bigl[\frac{\partial H}{\partial w}\Bigr]=-u\,x\,K_u(H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $J=w-H-a$. Since $uxw+(1-u)xH=uxJ+uax+xH$, we have
+\[
+\dd K_u(H)\Bigl[\frac1J\Bigr]=\res\Bigl(e^{uax+xH}\,\frac{e^{uxJ}}{J}\Bigr)
+=\res\Bigl(\frac{e^{uax+xH}}{J}\Bigr)+x\int_0^u\res\bigl(e^{uax+xH}e^{vxJ}\bigr)\,dv,
+\]
+where we used $(e^{uxJ}-1)/J=x\int_0^ue^{vxJ}dv$. In the first term, $e^{xH}=1+O(w^{-1})$ and $1/J=w^{-1}+O(w^{-2})$,
+so the residue equals $e^{uax}$. In the second term, $uax+xH+vxJ=(u-v)ax+vxw+(1-v)xH$, and by
+Lemma~\ref{lem:Kbasic}(ii) the residue equals $e^{(u-v)ax}(1-v)xK_v(H)$. This proves \eqref{eq:Kder}. For
+\eqref{eq:Kshift}, the residue of the derivative with respect to $w$ of
+$e^{uxw}\int_0^H e^{(1-u)x\eta}d\eta$ is zero. This derivative equals
+$ux\,e^{uxw}\int_0^H e^{(1-u)x\eta}d\eta+e^{uxw+(1-u)xH}\,\partial H/\partial w$, and taking residues gives \eqref{eq:Kshift}.
+\end{proof}
+
+All identities in this section are identities between formal power series in $x$ whose coefficients are polynomials in finitely
+many of the $h_j$. Consequently, if $H_t$ is the family of Lemma~\ref{lem:flow}, each coefficient of $K_u(H_t)$ is
+absolutely continuous in $t$, and \eqref{eq:flow} and \eqref{eq:Kder} give, for almost every $t\in[s,1]$ and all $u\in[0,1]$,
+\begin{equation}\label{eq:system}
+\frac{\partial}{\partial t}K_u(H_t)=\int_\T\xi^2\Bigl(e^{ua_t(\xi)x}+x^2\int_0^u(1-v)\,e^{(u-v)a_t(\xi)x}\,K_v(H_t)\,dv\Bigr)d\mu_t(\xi).
+\end{equation}
+This system is linear in the series $K_v(H_t)$. Because of the factor $x^2$, the coefficient of $x^{m}$ on the
+right involves, besides the measures $\mu_t$ and the function $P$, only the coefficients of $x^{j}$ with $j\le m-2$ of the
+series $K_v(H_t)$, $0\le v\le u$.
+

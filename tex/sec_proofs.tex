@@ -1,0 +1,48 @@
+\section{Proofs of Theorems \ref{thm:odd} and \ref{thm:disk}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disk}]
+Suppose first that $g$ omits a closed disk, and apply Proposition~\ref{prop:compare} with $t=1$, $u=1$, $c=0$ and
+$n=m$. Below, $H_1$ is the series $H_t$ at $t=1$, while the subscript of $K_1$, $U_1$ and $V_1$ is the
+parameter $u=1$. By Lemma~\ref{lem:flow}(i) we have $P(1)=0$, $h_j(1)=-B_j$ and $h_1(1)=b_1$, so Lemma~\ref{lem:Kbasic}(i) and
+\eqref{eq:UV1} give
+\begin{gather*}
+\cf{2m}K_1(H_1)=-\frac{B_{2m+1}}{(2m)!},\qquad\cf{2m}V_1(b_1)=\frac{2^{-m}\cat_m\,b_1^{m+1}}{(2m)!},\\
+\cf{2m}\bigl(U_1(1)-V_1(1)\bigr)=\frac{(1-2^{-m})\cat_m}{(2m)!}.
+\end{gather*}
+Thus \eqref{eq:compare} is \eqref{eq:disk}, divided by $(2m)!$.
+
+Now let $g\in\Sig$ be arbitrary. For $R>1$ the function $g_R(z)=g(Rz)/R$ belongs to $\Sig$, and it omits the set
+$\{g(z)/R:1<|z|\le R\}$, which has interior points. Hence it omits a closed disk of radius less than one. Its
+coefficients are $b_kR^{-k-1}$, and its inverse is $G(Rw)/R$, with coefficients $B_nR^{-n-1}$. Applying
+\eqref{eq:disk} to $g_R$ and multiplying by $R^{2m+2}$, we obtain
+\[
+\bigl|B_{2m+1}+2^{-m}\cat_m\,b_1^{m+1}\bigr|\le\bigl(1-2^{-m}\bigr)\cat_m\,R^{2m+2},
+\]
+and \eqref{eq:disk} follows as $R\to1$. The last statement of the theorem follows from the triangle inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+By Theorem~\ref{thm:disk} and the inequality $|b_1|\le1$ of \eqref{eq:area},
+\[
+|B_{2m+1}|\le\cat_m-2^{-m}\cat_m\bigl(1-|b_1|^{m+1}\bigr)\le\cat_m .
+\]
+The inequality $|b_1|\le1$ also follows without the area theorem. If $g$ omits a closed disk, then integrating
+\eqref{eq:q} over $[s,1]$ gives $|b_1|=|h_1(1)|\le1-s$, because the $\mu_t$ are probability measures. Applied to the
+functions $g_R$ of the preceding proof, this gives $|b_1|\le R^2$ for every $R>1$.
+If $|B_{2m+1}|=\cat_m$ for some $m$, then $|b_1|=1$, and \eqref{eq:area} gives $g(z)=z+b_1/z$. Conversely, these
+functions satisfy $|B_{2m+1}|=\cat_m$ for every $m$ by \eqref{eq:slitcoef}.
+\end{proof}
+
+\begin{remark}\label{rem:disk}
+The proof gives more for functions that omit a disk. In the proof of Proposition~\ref{prop:compare} we discarded the
+initial value $\Lambda(s)\ge0$. Keeping it, with $u=1$, $c=0$ and $r(s)=|P(s)|=|w_0|$, we find that every $g\in\Sig$
+that omits the closed disk with center $w_0$ and radius $\rho<1$ satisfies
+\[
+\bigl|B_{2m+1}+2^{-m}\cat_m\,b_1^{m+1}\bigr|\le\bigl(1-2^{-m}\bigr)\cat_m
+-\Bigl(\,\sum_{k=0}^{m}\binom{2m}{2k}\cat_{m-k}\,|w_0|^{2k}\rho^{2(m-k+1)}-2^{-m}\cat_m\,\rho^{2m+2}\Bigr).
+\]
+\end{remark}
+
+For $w_0=0$, sharp bounds of $|B_{2m+1}|$ in terms of $\rho$ are due to Tammi~\cite{Tammi88} for $m\le2$ and, on
+a range of $\rho$, for $m=3$ and $m=4$ (see question~(3) in Section~\ref{sec:discussion}).
+

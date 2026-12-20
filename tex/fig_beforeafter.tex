@@ -1,0 +1,75 @@
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=0.01\textwidth,y=0.5cm,font=\scriptsize]
+\definecolor{okgreen}{RGB}{120,190,120}
+\definecolor{badred}{RGB}{208,92,84}
+\definecolor{unk}{RGB}{200,200,200}
+\definecolor{palegreen}{RGB}{214,236,214}
+\def\cell#1#2#3#4{%
+  \draw[fill=#3] ({9+#1*2.8+0.15},{#2}) rectangle ({9+#1*2.8+2.65},{#2+0.9});
+  \node at ({9+#1*2.8+1.4},{#2+0.45}) {#4};}
+\def\unkcell#1#2{%
+  \draw[fill=unk] ({9+#1*2.8+0.15},{#2}) rectangle ({9+#1*2.8+2.65},{#2+0.9});
+  \draw[pattern=north east lines,pattern color=black!45] ({9+#1*2.8+0.15},{#2}) rectangle ({9+#1*2.8+2.65},{#2+0.9});
+  \node[fill=unk,inner sep=0.6pt] at ({9+#1*2.8+1.4},{#2+0.45}) {?};}
+\def\onward#1{\draw[-{Stealth[length=5pt]},thick] (96.5,{#1+0.45}) -- (100,{#1+0.45});}
+
+\node[anchor=west,font=\scriptsize\bfseries] at (0,9.5) {(a) Odd orders};
+\node[anchor=east] at (8.6,8.6) {$n$};
+\node[anchor=east] at (8.6,7.65) {Before};
+\node[anchor=east] at (8.6,6.35) {After};
+\foreach \k [evaluate=\k as \n using int(2*\k+1)] in {0,...,16}{
+  \node at ({9+\k*2.8+1.4},8.6) {$\n$};
+}
+\node at (76.95,8.6) {$35,\ 37,\ 39,\ \ldots$ (every larger odd $n$)};
+\foreach \k in {0,...,7}{ \cell{\k}{7.2}{okgreen}{$\checkmark$} }
+\foreach \k in {8,...,16}{ \cell{\k}{7.2}{palegreen}{r} }
+\draw[fill=unk] (57.4,7.2) rectangle (96.5,8.1);
+\draw[pattern=north east lines,pattern color=black!45] (57.4,7.2) rectangle (96.5,8.1);
+\node[fill=unk,inner sep=1.5pt] at (76.95,7.65) {? \ undecided for every odd $n\ge 35$};
+\onward{7.2}
+\foreach \k in {0,...,16}{ \cell{\k}{5.9}{okgreen}{$\checkmark$} }
+\draw[fill=okgreen] (57.4,5.9) rectangle (96.5,6.8);
+\node at (76.95,6.35) {$\checkmark$ \ true for every odd $n$};
+\onward{5.9}
+
+\node[anchor=west,font=\scriptsize\bfseries] at (0,4.8) {(b) Even orders};
+\node[anchor=east] at (8.6,3.9) {$n$};
+\node[anchor=east] at (8.6,2.95) {Before};
+\node[anchor=east] at (8.6,1.65) {After};
+\foreach \k [evaluate=\k as \n using int(2*\k+2)] in {0,...,16}{
+  \node at ({9+\k*2.8+1.4},3.9) {$\n$};
+}
+\node at (76.95,3.9) {$36,\ 38,\ 40,\ \ldots$ (every larger even $n$)};
+\cell{0}{2.5}{okgreen}{$\checkmark$}
+\foreach \k in {1,2,4,5,7,8,10,11,13,14,16}{ \cell{\k}{2.5}{badred}{$\times$} }
+\foreach \k in {3,6,9,12,15}{ \unkcell{\k}{2.5} }
+\foreach \j in {0,2,3,5,6,8,9,11,12}{
+  \draw[fill=badred] ({57.4+\j*2.7929},2.5) rectangle ({57.4+\j*2.7929+2.7929},3.4);
+  \node at ({57.4+\j*2.7929+1.396},2.95) {$\times$};
+}
+\foreach \j in {1,4,7,10,13}{
+  \draw[fill=unk] ({57.4+\j*2.7929},2.5) rectangle ({57.4+\j*2.7929+2.7929},3.4);
+  \draw[pattern=north east lines,pattern color=black!45] ({57.4+\j*2.7929},2.5) rectangle ({57.4+\j*2.7929+2.7929},3.4);
+  \node[fill=unk,inner sep=0.6pt] at ({57.4+\j*2.7929+1.396},2.95) {?};
+}
+\onward{2.5}
+\cell{0}{1.2}{okgreen}{$\checkmark$}
+\foreach \k in {1,...,16}{ \cell{\k}{1.2}{badred}{$\times$} }
+\draw[fill=badred] (57.4,1.2) rectangle (96.5,2.1);
+\node at (76.95,1.65) {$\times$ \ false for every even $n\ge 4$};
+\onward{1.2}
+\end{tikzpicture}
+\caption{In a green cell ($\checkmark$) Springer's conjectured bound for $|B_n|$ (Conjecture~\ref{conj:springer})
+is known to hold, and in a red cell ($\times$) it is known to fail. A pale green cell (r), at odd $n$ from $17$ to $33$, marks a proof
+that has been published or announced; for $n=27$ it is known to us only from later papers
+(Section~\ref{subsec:odd}).
+In a gray hatched cell (?) the conjecture was, to our knowledge, undecided. The rows show the state before and
+after this paper, for odd orders~(a) and for even orders~(b). Each row continues for all
+larger~$n$, as its arrow indicates. (a)~Before this paper the bound was proved for odd $n\le15$ and undecided for
+every odd $n\ge35$; it holds for every odd $n$ (Theorem~\ref{thm:odd}). (b)~Before this paper the bound was known
+to fail at the even $n\ge4$ for which $n+1$ is not divisible by~$3$ \cite{CSS,Kuznetsov}
+(Section~\ref{subsec:even}), and it was undecided at the other even $n\ge8$; it fails for every even $n\ge4$
+(Theorem~\ref{thm:even}).}
+\label{fig:beforeafter}
+\end{figure}

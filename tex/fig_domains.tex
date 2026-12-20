@@ -1,0 +1,36 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=0.62,font=\scriptsize,line cap=round]
+\begin{scope}[shift={(0,0)}]
+\draw[black!25] (0,0) circle (1);
+\draw[very thick] (-2,0)--(2,0);
+\node at (0,-2.5) {(a) $q=2$};
+\node at (0,-3.15) {every odd $n$};
+\end{scope}
+\begin{scope}[shift={(6.2,0)}]
+\draw[black!25] (0,0) circle (1);
+\foreach \a in {0,120,240}{\draw[very thick] (0,0)--(\a:1.587);}
+\node at (0,-2.5) {(b) $q=3$};
+\node at (0,-3.15) {$n=2$};
+\end{scope}
+\begin{scope}[shift={(12.4,0)}]
+\draw[black!25] (0,0) circle (1);
+\foreach \a in {0,72,144,216,288}{\draw[very thick] (0,0)--(\a:1.32);}
+\node at (0,-2.5) {(c) $q=5$};
+\node at (0,-3.15) {$n=4$: $|B_4|=\frac25$};
+\end{scope}
+\begin{scope}[shift={(18.6,0)}]
+\draw[black!25] (0,0) circle (1);
+\draw[very thick] (0.5,1.732) arc (120:240:2);
+\node at (0,-2.5) {(d) circular arc};
+\node at (0,-3.15) {$n=4$: $|B_4|=\frac34$};
+\end{scope}
+\end{tikzpicture}
+\caption{The sets omitted by Springer's maps and by $g(z)=z-3/(4z-2)$, the map of Theorem~\ref{thm:even}(a). The
+unit circle is drawn in gray for scale. (a)--(c) The radial
+slits omitted by $g_q(z)=z(1+z^{-q})^{2/q}$ for $q=2,3,5$. Conjecture~\ref{conj:springer} predicts that these maps
+maximize $|B_n|$ at the orders $n$ shown. (d) The circular arc omitted by the map of Theorem~\ref{thm:even}(a). Its
+fourth inverse coefficient has modulus $\frac34$, compared with $\frac25$ for the map in~(c), so the prediction
+fails at $n=4$.}
+\label{fig:domains}
+\end{figure}

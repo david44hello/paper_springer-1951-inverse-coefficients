@@ -1,0 +1,254 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Springer's conjecture}
+Let $\ext=\{z\in\C:|z|>1\}$ and let $\Sig$ be the class of functions
+\begin{equation}\label{eq:g}
+g(z)=z+\sum_{k=1}^{\infty}b_kz^{-k}
+\end{equation}
+that are analytic and univalent (one-to-one) in $\ext$. They have a simple pole at infinity and are called
+meromorphic univalent functions. The class is denoted $\Sigma'$ in \cite{Kubota,Schober79}. Each $g\in\Sig$ maps $\ext$ conformally onto a domain containing a
+neighborhood of infinity, and its inverse has an expansion
+\begin{equation}\label{eq:G}
+G(w)=w+\sum_{n=1}^{\infty}B_nw^{-n}
+\end{equation}
+near infinity. The \emph{inverse coefficients} $B_n$ are polynomials in the $b_k$. By Lagrange's
+formula, $nB_n$ is the coefficient of $z^{-1}$ in $-g(z)^n$. For instance, $B_1=-b_1$, $B_2=-b_2$,
+$B_3=-(b_3+b_1^2)$ and $B_4=-(b_4+3b_1b_2)$. Problem~6.4 of Hayman's collection of research
+problems~\cite{HL} asks for the exact bounds for $|b_n|$ and $|B_n|$ over $\Sig$. For univalent functions in the
+unit disk, the sharp bounds for the inverse coefficients were found by Loewner~\cite{Loewner} in 1923, in the paper
+that introduced the Loewner differential equation.
+
+\input{fig_beforeafter}
+
+\afterpage{%
+\begin{table}[b]
+\centering\small
+\caption{Springer's conjectured bound for $|B_n|$ (Conjecture~\ref{conj:springer}) in the class $\Sig$: earlier results and the results of this paper.}\label{tab:compare}
+\vspace{2pt}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.41\textwidth}p{0.35\textwidth}@{}}
+\toprule
+Order $n$ & Best result before this paper & This paper\\
+\midrule
+$n=1$ and $n=2$ & True, with the equality statement: the area theorem, and Schiffer~\cite{Schiffer} and Golusin~\cite{Golusin}. & No change: both cases are classical.\\[3pt]
+$n$ odd, $n\ge3$ & True for $n\le15$ \cite{Springer,Kubota,Schober77,Schober79,Ren80}, with bounds in terms of $|b_1|$
+for $5\le n\le15$ \cite{Schober77,Schober79,Ren80}, and, for every odd $n$, when
+$g(-z)=-g(z)$ \cite{Bazilevich,Netanyahu}. Proofs have been published or announced for odd $n$ from $17$ to $33$
+(Section~\ref{subsec:odd}) and, according to the review of~\cite{Wang92},
+for every odd $n$ under sign conditions on the $b_k$. & True for every odd $n$, with the equality
+statement (Theorem~\ref{thm:odd}). A disk for $B_n$ in terms of $b_1$, for every odd $n$
+(Theorem~\ref{thm:disk}; see the comparison with earlier bounds in Section~\ref{sec:discussion}).\\[3pt]
+$n$ even, $n\ge4$ & False when $n+1$ is not divisible by $3$: for $n\ge6$ by \cite[Section~8]{CSS},
+and for $n=4$ by \cite{Kuznetsov} (see Section~\ref{subsec:even} for~\cite{QiuHuang}).
+When $n+1$ is divisible by $3$, that is, for $n=8,14,20,\ldots$, no earlier result is
+known to us (Section~\ref{subsec:even}). & False for every even $n\ge4$, by explicit functions
+(Theorem~\ref{thm:even}). To our knowledge, this is new when $n+1$ is divisible by $3$, and the exact maximum of
+$|B_n|$ is not known.\\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+For an integer $q\ge2$ the function $g_q(z)=z(1+z^{-q})^{2/q}$ belongs to $\Sig$. It maps $\ext$ onto the
+complement of $q$ radial slits of length $2^{2/q}$ that issue from the origin at equal angles
+(Figure~\ref{fig:domains}). For $q=2$ it is the map $g_2(z)=z+1/z$ onto the complement of the
+segment $[-2,2]$. Springer~\cite{Springer} computed the inverse coefficients of $g_q$. The coefficient of
+order $n$ vanishes unless $q$ divides $n+1$, and if $n+1=qk$ its modulus is $\frac1n\binom{2n/q}{k}$,
+where $\binom{x}{k}=x(x-1)\cdots(x-k+1)/k!$. Springer showed that, for fixed $n$, this modulus is largest
+when $q$ is the least prime divisor of $n+1$. Springer also proved that, when $q$ divides $n+1$, the $n$th coefficient of
+the inverse of $g_q$ has the smallest real part among the inverse functions with the same first $n-1$ coefficients
+\cite[p.~438]{Springer}, and stated the following conjecture.
+
+\begin{conjecture}[Springer {\cite[p.~438]{Springer}}]\label{conj:springer}
+Let $n\ge1$, let $q$ be the least prime divisor of $n+1$, and put $k=(n+1)/q$. Then every $g\in\Sig$ satisfies
+\begin{equation}\label{eq:springer}
+|B_n|\le\sigma_n:=\frac1n\binom{2n/q}{k},
+\end{equation}
+with equality only for the functions $e^{i\alpha}g_q(e^{-i\alpha}z)$, $\alpha$ real.
+\end{conjecture}
+
+In Springer's notation, $S$ is the class of the inverse functions $\phi=G$, $b_n$ is our $B_n$, and $-c_n^{(q)}$
+is the modulus of the $n$th coefficient of the inverse $\phi_q$ of $g_q$. Thus $-c_n^{(q)}=\sigma_n$ when $q$ is the
+least prime divisor of $n+1$. In Springer's words
+\cite[p.~438]{Springer}: ``This leads us to the general conjecture that for functions in the class $S$,
+$|b_n|\le-c_n^{(q)}$ where $q$ is the least prime divisor of $n+1$, equality holding only when
+$\phi(w)=e^{i\alpha}\phi_q(e^{-i\alpha}w)$.'' The conjecture thus concerns every order $n$, even and odd.
+
+For odd $n$ we have $q=2$, and $\sigma_n$ is a Catalan number. Throughout the paper
+\[
+\cat_m=\frac{1}{m+1}\binom{2m}{m}=\frac{(2m)!}{m!\,(m+1)!}\qquad(m\ge0)
+\]
+denotes the $m$th Catalan number. Its first values are $1,1,2,5,14,42$. For $n=2m+1$ one finds
+$\sigma_{2m+1}=\cat_m$, and the odd case of Conjecture~\ref{conj:springer} reads
+\begin{equation}\label{eq:odd}
+|B_{2m+1}|\le\cat_m\qquad(m\ge0),
+\end{equation}
+with equality only for $g(z)=z+e^{i\theta}/z$, $\theta$ real. Springer wrote this case out separately
+\cite[(95)]{Springer}, and it is in this form, as the inequality
+$|B_{2N-1}|\le(2N-2)!/(N!\,(N-1)!)$ with $N=m+1$, that the conjecture is usually quoted
+\cite{Kubota,Schober77,Schober79} and recorded in the problem collection \cite[Update~6.4]{HL}.
+
+In this paper we prove that Conjecture~\ref{conj:springer} holds for every odd $n$. For even $n\ge4$ the
+conjecture is false. When $n+1$ is not divisible by~$3$, this is known from work of Chang, Schiffer and
+Schober~\cite{CSS} and of Kuznetsov~\cite{Kuznetsov} (Section~\ref{subsec:even}). Thus Conjecture~\ref{conj:springer},
+as a statement about all $n$, has been known to be false since 1981. What remained open were the odd orders, for
+which the conjecture is usually quoted, and the even orders $8,14,20$, and so on. We establish the
+failure at these even orders, and we give explicit counterexamples for every even $n\ge4$. Since the case $n=2$ is
+classical, the conjecture is now decided for every $n$. Table~\ref{tab:compare} and
+Figure~\ref{fig:beforeafter} compare these results with what was known.
+
+\subsection{Odd orders}\label{subsec:odd}
+When Conjecture~\ref{conj:springer} was made, the cases $n=1$ and $n=2$ were known. The case $n=1$ is the inequality
+$|b_1|\le1$ of the area theorem, and the case $n=2$ is the inequality $|b_2|\le\frac23$ of Schiffer~\cite{Schiffer} and
+Golusin~\cite{Golusin}. Springer proved $|B_3|\le1$ in the same paper~\cite{Springer}. Kubota~\cite{Kubota} proved
+\eqref{eq:odd} for $m=2,3,4$, that is, $|B_5|\le2$, $|B_7|\le5$ and $|B_9|\le14$.
+Schober~\cite{Schober77} proved it for $m\le6$, and in~\cite{Schober79} added the case $m=7$, that is,
+$|B_{15}|\le429$, as the case $k=1$ of a theorem on functions with a $k$-quasiconformal extension
+\cite[Corollary, p.~413]{Schober79}, which includes the equality statement. The case $m=7$ was also proved, with
+the equality statement, by Ren~\cite{Ren80}, in a note received in April 1979, which refers to an earlier proof by
+the same author for $m=5$ and $m=6$~\cite{Ren78}.
+The proofs in~\cite{Schober77} rest on exponentiated Grunsky inequalities, and Schober expressed the belief that
+these inequalities ``may lead to a solution of the conjecture~[\ldots] for all~$n$'' \cite[p.~116]{Schober77}.
+For odd functions, that is, when $g(-z)=-g(z)$, inequality \eqref{eq:odd} holds for every $m$.
+This goes back to a paper of Bazilevich~\cite{Bazilevich} from 1937, fourteen years before Springer's conjecture.
+Using Loewner's method, Bazilevich determined, for every $p\ge2$, the largest modulus of each inverse coefficient
+among the functions in $\Sig$ with $p$-fold symmetry, and found that it is attained by $g_p$
+\cite[formula~(7), pp.~691--692]{Bazilevich}. For $p=2$ this formula gives the Catalan numbers. The result
+was proved again by Netanyahu~\cite[Corollary, p.~340]{Netanyahu}, to whom Schober attributes it
+\cite[p.~116]{Schober77}.
+Schober~\cite[Theorem~2]{Schober77} proved the inequality for $B_{2N-1}$ under the weaker assumption that the even
+coefficients $B_2,B_4,\ldots$ of index at most $N-2$ vanish. Further cases
+have been reported in a series of papers and short notes, among them $|B_{17}|$ in~\cite{Yao}, $|B_{19}|$ and $|B_{21}|$
+in~\cite{Huang} and again in~\cite{WangS}, $|B_{23}|$ in~\cite{Xiao}, $|B_{25}|$ in~\cite{Wang83}, $|B_{29}|$ in~\cite{Yang,WangYang},
+$|B_{31}|$ in~\cite{YangN16}, and $|B_{33}|$ in~\cite{Wang90}.
+The note~\cite{WangYang} names Wang and Cheng among those who proved the cases $m\le13$, which include $|B_{27}|$.
+The review of~\cite{Wang92} in zbMATH (Zbl~0781.30013) records \eqref{eq:odd} as proved for all
+$m\le16$. Under additional assumptions the inequality for $B_{2N-1}$ is reported for $N=10$ when the coefficients
+$b_k$ are real~\cite{Tan}, for $N=10,\ldots,13$~\cite{Chen} and for $N=17$ and $N=18$~\cite{Gao} when $b_2=0$,
+and, according to the same review
+of~\cite{Wang92}, for every $N$ when all the $b_k$ are positive, or when all terms in the expression of $B_{2N-1}$
+as a polynomial in the $b_k$ are real and of the same sign. See also \cite{Ding,RenFudan,Wang19,XiaoWang,XiaoZN,Zou}.
+To our knowledge, no proof for all
+odd orders has been available in the full class $\Sig$.
+
+\begin{theorem}\label{thm:odd}
+Let $g\in\Sig$ and let $B_n$ be its inverse coefficients \eqref{eq:G}. For every $m\ge0$,
+\[
+|B_{2m+1}|\le\cat_m=\frac{(2m)!}{m!\,(m+1)!}.
+\]
+If equality holds for some $m\ge0$, then $g(z)=z+e^{i\theta}/z$ for some real $\theta$; conversely, for these
+functions equality holds for every $m$.
+\end{theorem}
+
+Theorem~\ref{thm:odd} follows from a sharper inequality, in which the first coefficient $b_1$ of $g$ appears.
+
+\begin{theorem}\label{thm:disk}
+Let $g\in\Sig$. For every $m\ge0$,
+\begin{equation}\label{eq:disk}
+\bigl|B_{2m+1}+2^{-m}\cat_m\,b_1^{m+1}\bigr|\le\bigl(1-2^{-m}\bigr)\cat_m .
+\end{equation}
+Consequently $|B_{2m+1}|\le\cat_m-2^{-m}\cat_m\bigl(1-|b_1|^{m+1}\bigr)$.
+\end{theorem}
+
+Since $|b_1|\le1$, with equality only for $g(z)=z+b_1/z$, Theorem~\ref{thm:disk} implies Theorem~\ref{thm:odd}
+(Section~\ref{sec:proofs}). By \eqref{eq:disk}, $B_{2m+1}$ lies in a closed disk whose center is determined by $b_1$ and which is contained in the disk
+$|B_{2m+1}|\le\cat_m$. For a given $b_1$ this disk is in general not the exact range of $B_{2m+1}$ (see
+question~(2) in Section~\ref{sec:discussion}). For $m=0$ inequality \eqref{eq:disk} is the identity $B_1=-b_1$. For $m=1$ it is Springer's
+inequality $|B_3+\frac12B_1^2|\le\frac12$ \cite[(71)]{Springer}, from which Springer deduced $|B_3|\le1$. In terms of $g$ it
+reads $|b_3+\frac12b_1^2|\le\frac12$ and is the Grunsky inequality for the coefficient
+$\gamma_{22}=b_3+\frac12b_1^2$ \cite[\S4.3]{Duren}. For odd $g$, its consequence
+$|B_3|\le\frac12+\frac12|b_1|^2$ is already in Bazilevich's paper \cite[(9$_1$)]{Bazilevich}. For $m\ge2$ we have
+not found the disk \eqref{eq:disk} in the literature. Its consequence
+$|B_{2m+1}|\le\cat_m-2^{-m}\cat_m(1-|b_1|^{m+1})$, however, is weaker than bounds in terms of $|b_1|$ that are
+contained in the earlier proofs for $2\le m\le7$ and in some of the later ones. The comparison is made in
+Section~\ref{sec:discussion}.
+
+Problem~6.6 of \cite{HL} quotes from \cite{Springer} a lower bound for $|B_{2N-1}|$ that is incompatible with
+Theorem~\ref{thm:odd} for large $N$. The discrepancy is an extraneous factor $e$ in Springer's asymptotic formula
+\cite[(96)]{Springer} for the number $\cat_{N-1}$ (Section~\ref{sec:discussion}).
+
+\subsection{Even orders}\label{subsec:even}
+For even $n$ the number $q$ in Conjecture~\ref{conj:springer} is odd, and the conjectured extremal maps are the
+functions $g_q$ with three or more slits. For $n=2$, where $q=3$, the conjecture is the classical inequality
+$|b_2|\le\frac23$. This is the only even order at which it holds. In this subsection and in
+Section~\ref{sec:even} even orders are written $n=2m$.
+
+\begin{theorem}\label{thm:even}
+For every even $n\ge4$ there is a function $g\in\Sig$ with $|B_n|>\sigma_n$; thus Conjecture~\ref{conj:springer}
+is false for every even $n\ge4$. More precisely:
+\begin{enumerate}
+\item[(a)] the function $g(z)=z-\dfrac{3}{4z-2}$, which maps $\ext$ onto the complement of a circular arc, has
+$|B_4|=\frac34$, whereas $\sigma_4=\frac25$;
+\item[(b)] for every $m\ge3$ the function $g(z)=z+\bigl(1-\frac1m\bigr)z^{-1}+\frac{1}{2m}z^{-2}$ has
+\[
+|B_{2m}|\ \ge\ \frac{1}{4m}\binom{2m}{m}\Bigl(1-\frac1m\Bigr)^{m-1}>\sigma_{2m}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\input{fig_domains}
+
+For most even orders the failure of Conjecture~\ref{conj:springer} was already known. Chang, Schiffer and
+Schober \cite[Section~8]{CSS} proved, by means of the second variation, that for $q\ge5$ the function $g_q$ does
+not maximize $|B_n|$, with one possible exception, the case $q=5$ and $n=4$: ``it is still an open question whether
+$|B_4|\le\frac25$'' \cite[p.~223]{CSS}. The conjecture is therefore false whenever the least prime divisor $q$ of
+$n+1$ is at least~$5$ and $n\ne4$. Kuznetsov then showed that $g_q$ does not maximize $|B_n|$ for any $q\ge4$ and
+any~$n$ \cite[Lemma~5]{Kuznetsov}, which includes the case $n=4$. For even $n$ we have $q\ge5$ exactly when $n+1$ is
+not divisible by~$3$. The conjecture was therefore known to fail at the orders $4,6,10,12,16,18$, and so on. Neither~\cite{CSS} nor~\cite{Kuznetsov} treats the case $q=3$, to which the even orders $8,14,20$, and so on, belong. For these orders we have
+found no earlier result. The proof in~\cite{Kuznetsov} is variational: it shows that suitable functions close to $g_q$ have a
+larger coefficient.
+
+To our knowledge, Theorem~\ref{thm:even} is therefore new at the orders $8,14,20$, and so on. At the even orders
+$n\ge6$ with $n+1$ not divisible by~$3$ the theorem adds explicit functions and explicit values. At $n=4$ it gives
+an explicit function. Qiu and Huang~\cite{QiuHuang} study $B_4$ for functions with real coefficients, a class containing this
+function, and an explicit example may already appear in their paper. The maps in (b) belong to a
+family of starlike functions studied by Mogra, Reddy and Juneja~\cite[Theorem~5]{MRJ}. What we add is the
+comparison of their inverse coefficients with $\sigma_n$, which we have not found in the
+literature.
+A partial positive result was also known. If $b_1=\cdots=b_{m-1}=0$, then $B_{2m}=-b_{2m}$, and in this case
+$|b_{2m}|\le2/(2m+1)$ by a theorem of Jenkins and Duren, as recorded in \cite[p.~267]{Kubota75} (see also
+\cite[pp.~93--94]{Kuznetsov}). The modulus for $q=2m+1$ is $2/(2m+1)$, and $\sigma_{2m}$ is at least this value. Hence
+\eqref{eq:springer} holds for these functions at the order $n=2m$. Every counterexample at the order $2m$
+therefore has a nonzero coefficient among $b_1,\ldots,b_{m-1}$.
+
+The analogous conjecture for the coefficients of $g$ itself, namely $|b_n|\le2/(n+1)$ with equality for
+$g_{n+1}$, holds for $n=1$ and $n=2$. Bazilevich \cite[(10)]{Bazilevich} disproved it for odd $n\ge3$, and it is
+now known to be false for every $n\ge3$ \cite{CSS,Kubota75,Tsao}; see \cite[p.~71]{LeungSchober}. This does not
+decide Conjecture~\ref{conj:springer}, because $B_n$ also contains products of the lower coefficients. For
+example, the function with $b_1\ge0$ that maximizes $\re b_4$ in~\cite{Kubota75} has
+$|B_4|=\frac{5533}{16384}<\frac25$. Further results of Kubota concern the coefficients $b_4$ and $b_5$ of
+$g$. When $b_1$ is real, Kubota determined the sharp bound for $\re b_4$ \cite{Kubota75} and, more
+generally, for $\re(b_4+\alpha b_1b_2)$ with $0\le\alpha\le1$ \cite{Kubota89}, whereas $-B_4=b_4+3b_1b_2$
+corresponds to $\alpha=3$.
+For functions with real coefficients Kubota also proved the sharp inequality $b_5\le\frac13+\frac{4}{507}$
+\cite{Kubota74}.
+
+If $n+1$ is prime, then $q=n+1$ and $\sigma_n=2/(n+1)$, whereas by~(b) the maximum of $|B_n|$ over $\Sig$
+is at least a positive constant times $2^nn^{-3/2}$ for even $n$. Subsequent work by Li~\cite{Li26} used the
+circular-arc construction of Section~\ref{sec:even} to establish the sharp asymptotic
+$\sup_{g\in\Sig}|B_{2m}|\sim\frac{1}{2m}\binom{2m}{m}$ as $m\to\infty$. The exact maximum of $|B_n|$ at fixed even
+$n\ge4$ remains open; already for $n=4$ the value $\frac34$ is not the largest possible (Remark~\ref{rem:arcmax}).
+
+By the result of Bazilevich~\cite{Bazilevich} and Netanyahu~\cite[Corollary, p.~340]{Netanyahu} quoted in
+Section~\ref{subsec:odd}, among the functions in $\Sig$ with $p$-fold symmetry,
+$g(e^{2\pi i/p}z)=e^{2\pi i/p}g(z)$, where $p\ge2$, the map $g_p$ maximizes the modulus of every inverse
+coefficient. This shows why Springer's maps are the natural candidates among symmetric maps. Since the moduli of the inverse coefficients of $g_p$
+are at most $\sigma_n$, a function with $|B_n|>\sigma_n$ cannot have $p$-fold symmetry for any $p\ge2$.
+
+\subsection{Method of proof}
+The proof of Theorem~\ref{thm:disk} has three steps. In the first (Section~\ref{sec:flow}) we assume that $g$ omits
+a disk and use Loewner's parametric representation \cite{Loewner} to construct a family of maps $Y_t(w)=w+P(t)-H_t(w)$, defined
+near infinity, that starts at a translation $w\mapsto w-w_0$ and ends at the inverse function $G$. We follow their
+Laurent coefficients at infinity. The series $H_t$ satisfies a differential equation
+driven by probability measures on the unit circle. This equation is not linear: its right-hand side is an average
+of reciprocals $1/(w-H_t-a)$. In the second step (Section~\ref{sec:residue}) we attach to $H$ a family of
+series $K_u(H)$, $0\le u\le1$, in a new variable $x$, defined by residues. At $u=0$ the series $K_u(H)$ is the
+first coefficient of $H$, and at $u=1$ it records all the coefficients of $H$. Along
+the evolution this family satisfies a \emph{linear} system of differential equations in $t$, with an integral over
+the parameter, in which the equation for the
+coefficient of $x^{2n}$ involves only coefficients of lower order. In the third step
+(Sections~\ref{sec:model} and~\ref{sec:compare}) we replace the measure on the circle by a random choice between
+$+1$ and $-1$. The system can then be solved exactly, apart from one additional term caused by the change of the
+constant term $P(t)$. The solution is given by the series attached to the slit maps $z+t/z$. Since the derivative of each coefficient is
+determined by coefficients of lower order from the same family, an induction on $n$ and a convexity argument show
+that the coefficients of this explicit solution bound those of the general one. We deduce Theorems~\ref{thm:odd} and~\ref{thm:disk} in
+Section~\ref{sec:proofs}. \enlargethispage{\baselineskip}The even orders are treated in Section~\ref{sec:even} by direct
+computation, and in Section~\ref{sec:discussion} we discuss the results and open questions.

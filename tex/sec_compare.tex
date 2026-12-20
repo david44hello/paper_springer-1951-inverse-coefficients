@@ -1,0 +1,112 @@
+\section{The comparison}\label{sec:compare}
+
+We return to the setting of Lemma~\ref{lem:flow}: $g\in\Sig$ omits the closed disk with center $w_0$ and radius
+$\rho=\sqrt s$, and $Y_t=w+P(t)-H_t$, $h_1(t)$ and $\mu_t$ are as in that lemma.
+
+\begin{proposition}\label{prop:compare}
+For all $n\ge0$, $t\in[s,1]$, $u\in[0,1]$ and $c\in\C$,
+\begin{equation}\label{eq:compare}
+\Bigl|\cf{2n}\Bigl(e^{cx}K_u(H_t)-V_u\bigl(h_1(t)\bigr)\Bigr)\Bigr|
+\le\cf{2n}\Bigl(e^{|c-uP(t)|\,x}\,U_u(t)-V_u(t)\Bigr).
+\end{equation}
+\end{proposition}
+
+The exponentials $e^{cx}$ and $e^{|c-uP(t)|x}$ multiply only $K_u(H_t)$ and $U_u(t)$, not the series
+$V_u$. On the left, $V_u$ is evaluated at the complex number $h_1(t)$, and on the right at the real number $t$. For $c=0$,
+$u=1$ and $t=1$, inequality \eqref{eq:compare} is equivalent to inequality \eqref{eq:disk} with $m=n$ for functions
+that omit a disk. Section~\ref{sec:proofs} gives the details and removes this restriction by a dilation. The exponent $|c-uP(t)|$ on the right is chosen so that its derivative with respect to $t$ produces the
+last term of \eqref{eq:Uder}. The proof is by induction on $n$, and the additional parameters $u$ and $c$ are needed for it. Indeed, by
+\eqref{eq:lambdader} below, the coefficient of $x^{2n}$ of the derivative with respect to $t$ of
+$e^{cx}K_u(H_t)-V_u(h_1(t))$ involves, besides an explicit term, only coefficients of $x^{2n-2}$ of series of the same form, with other
+values $v\le u$ and $c+(u-v)a_t(\xi)$ of the two parameters. In the induction
+step, the modulus of each term will be bounded by a convex function of $|Z+\beta\xi|^2$, where $Z=c-uP(t)$ and
+$\beta\ge0$, and the following elementary inequality will replace the integral over $\xi\in\T$ by an average over
+two points.
+
+\begin{lemma}\label{lem:chord}
+Let $\Phi$ be a convex function on $[0,\infty)$, let $\mu$ be a probability measure on $\T$, let $Z\in\C$ and $r=|Z|$,
+and put $\omega=\re\bigl(\overline Z\int\xi\,d\mu(\xi)\bigr)/r$ if $r>0$ and $\omega=0$ if $r=0$. Then, for every $\beta\ge0$,
+\[
+\int_\T\Phi\bigl(|Z+\beta\xi|^2\bigr)\,d\mu(\xi)\le\E_\chi\,\Phi\bigl((r+\beta\chi)^2\bigr),
+\]
+where $\chi$ is a random sign with mean $\omega$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi\in\T$ and put $\omega_\xi=\re(\overline Z\xi)/r$ if $r>0$ and $\omega_\xi=0$ if $r=0$. Then $|\omega_\xi|\le1$ and
+\[
+|Z+\beta\xi|^2=r^2+\beta^2+2\beta r\omega_\xi=\frac{1+\omega_\xi}{2}(r+\beta)^2+\frac{1-\omega_\xi}{2}(r-\beta)^2,
+\]
+so convexity gives
+$\Phi(|Z+\beta\xi|^2)\le\frac{1+\omega_\xi}{2}\Phi((r+\beta)^2)+\frac{1-\omega_\xi}{2}\Phi((r-\beta)^2)$.
+Integrating with respect to $\mu$ and using $\int \omega_\xi\,d\mu(\xi)=\omega$ proves the lemma.
+\end{proof}
+
+Note that the mean $\omega$ in Lemma~\ref{lem:chord} does not depend on $\beta$ or on $\Phi$. Hence one random sign
+serves for every scale $\beta$ and every convex function at once. This is what will allow us to treat all terms of
+the derivative together.
+
+\begin{proof}[Proof of Proposition~\ref{prop:compare}]
+We use induction on $n$. For $n=0$ both sides of \eqref{eq:compare} vanish, since
+$\cf0K_u(H_t)=h_1(t)=\cf0V_u(h_1(t))$ and $\cf0U_u(t)=t=\cf0V_u(t)$ by \eqref{eq:UV1}. Let $n\ge1$ and suppose that
+\eqref{eq:compare} holds with $n-1$ in place of $n$, for all $t$, $u$ and $c$. Fix $u\in[0,1]$ and $c\in\C$, write
+$Z(t)=c-uP(t)$ and $r(t)=|Z(t)|$, and put
+\[
+\lambda(t)=\cf{2n}\Bigl(e^{cx}K_u(H_t)-V_u\bigl(h_1(t)\bigr)\Bigr),\qquad
+\Lambda(t)=\cf{2n}\Bigl(e^{r(t)x}\,U_u(t)-V_u(t)\Bigr).
+\]
+Both functions are absolutely continuous on $[s,1]$. At $t=s$ we have $H_s=0$ and $h_1(s)=0$, so $\lambda(s)=0$,
+while $\Lambda(s)\ge\cf{2n}(U_u(s)-V_u(s))\ge0$ by Lemma~\ref{lem:model}(i). It therefore suffices to prove that
+\begin{equation}\label{eq:goal}
+|\lambda'(t)|\le\Lambda'(t)\qquad\text{for almost every }t\in[s,1],
+\end{equation}
+for then $|\lambda(t)|\le\int_s^t|\lambda'|\le\Lambda(t)-\Lambda(s)\le\Lambda(t)$.
+
+\emph{The derivative of $\lambda$.} By \eqref{eq:system}, and by \eqref{eq:Vder} and \eqref{eq:q}, for almost every $t$,
+\begin{equation}\label{eq:lambdader}
+\lambda'(t)=\int_\T\xi^2\,\cf{2n}\Bigl(e^{(c+ua)x}-1+x^2\int_0^u(1-v)\Bigl(e^{(c+(u-v)a)x}K_v(H_t)-V_v\bigl(h_1(t)\bigr)\Bigr)dv\Bigr)d\mu_t(\xi),
+\end{equation}
+where $a=a_t(\xi)=\sqrt t\,\xi-P(t)$. After multiplication by $x^2$, the coefficient of $x^{2n}$ of the inner integral
+is the integral of the coefficient of $x^{2n-2}$ of the expression $e^{c'x}K_v(H_t)-V_v(h_1(t))$ with $c'=c+(u-v)a$,
+and the induction hypothesis applies to this coefficient. Since $c'-vP(t)=Z(t)+(u-v)\sqrt t\,\xi$ and
+$c+ua=Z(t)+u\sqrt t\,\xi$, we obtain, using $|\xi|=1$,
+\begin{equation}\label{eq:lambdabound}
+|\lambda'(t)|\le\int_\T\Bigl(\Psi\bigl(|Z+u\sqrt t\,\xi|^2\bigr)+\int_0^u(1-v)\,\Phi_v\bigl(|Z+(u-v)\sqrt t\,\xi|^2\bigr)\,dv\Bigr)d\mu_t(\xi),
+\end{equation}
+where $Z=Z(t)$ and, for $y\ge0$,
+\[
+\Psi(y^2)=\cf{2n}\bigl(e^{yx}-1\bigr)=\frac{y^{2n}}{(2n)!},\qquad
+\Phi_v(y^2)=\cf{2n-2}\bigl(e^{yx}U_v(t)-V_v(t)\bigr)\quad(0\le v\le u).
+\]
+Because $U_v(t)$ contains only even powers of $x$ and has non-negative coefficients (Lemma~\ref{lem:model}(i)),
+$\cf{2n-2}(e^{yx}U_v(t))=\sum_{k=0}^{n-1}\frac{y^{2k}}{(2k)!}\cf{2n-2-2k}U_v(t)$ is a polynomial in $y^2$ with
+non-negative coefficients. Thus $\Psi$ and all the $\Phi_v$ are convex functions of $y^2\in[0,\infty)$.
+
+\emph{Reduction to a random sign.} Let $\omega=\omega(t)$ be the number associated with $\mu=\mu_t$ and $Z=Z(t)$ in
+Lemma~\ref{lem:chord}, and let $\chi$ be a random sign with mean $\omega$. Exchanging the integrals over $v$ and
+$\xi$ in \eqref{eq:lambdabound} and applying that lemma for each fixed $v$, with $\beta=u\sqrt t$ and $\beta=(u-v)\sqrt t$, we obtain averages of $\Psi(y^2)$ and
+$\Phi_v(y^2)$ with $y=r+\beta\chi$. This number may be negative. However, the coefficient of an even power of $x$ in
+$e^{yx}$ or in $e^{yx}U_v(t)$ is unchanged when $y$ is replaced by $-y$, so the formulas that define $\Psi$ and
+$\Phi_v$ remain valid for it. We get
+\begin{align}
+|\lambda'(t)|&\le\E_\chi\,\cf{2n}\Bigl(e^{(r+u\sqrt t\,\chi)x}-1+x^2\!\int_0^u\!(1-v)\bigl(e^{(r+(u-v)\sqrt t\,\chi)x}U_v-V_v\bigr)dv\Bigr)\notag\\
+&=\cf{2n}\Bigl(e^{rx}\,\E_\chi\Bigl[e^{u\sqrt t\,\chi x}+x^2\!\int_0^u\!(1-v)e^{(u-v)\sqrt t\,\chi x}U_v\,dv\Bigr]-1-x^2\!\int_0^u\!(1-v)V_v\,dv\Bigr)\notag\\
+&=\cf{2n}\Bigl(e^{rx}\Bigl(\frac{\partial U_u}{\partial t}+\frac{\omega\,u\,x}{\sqrt t}U_u\Bigr)-\frac{\partial V_u}{\partial t}\Bigr),\label{eq:rhs}
+\end{align}
+where $r=r(t)$, the series $U_v$, $V_v$ and their derivatives are evaluated at $t$, and the last step uses
+\eqref{eq:Uder} and \eqref{eq:Vder}.
+
+\emph{The derivative of $\Lambda$.} The coefficient $\cf{2n}(e^{rx}U_u(t))$ is a polynomial in $r^2$ and $t$, and
+$r(t)^2=|c-uP(t)|^2$ is absolutely continuous. By \eqref{eq:flow},
+\[
+\frac{d}{dt}\,r(t)^2=-2u\,\re\bigl(\overline{Z(t)}\,P'(t)\bigr)=\frac{2u}{\sqrt t}\,\re\Bigl(\overline{Z(t)}\int_\T\xi\,d\mu_t(\xi)\Bigr)=\frac{2u\,\omega(t)\,r(t)}{\sqrt t}
+\]
+for almost every $t$. When $r(t)=0$ both sides vanish. For $r>0$ the derivative of $\cf{2n}(e^{rx}U_u)$ with respect to
+$r^2$ is $\frac{1}{2r}\cf{2n}(xe^{rx}U_u)$, and for $r=0$ we have $\cf{2n}(xU_u)=0$, because $U_u$ contains only even
+powers of $x$. It follows that
+\[
+\Lambda'(t)=\cf{2n}\Bigl(e^{rx}\Bigl(\frac{\omega\,u\,x}{\sqrt t}U_u+\frac{\partial U_u}{\partial t}\Bigr)-\frac{\partial V_u}{\partial t}\Bigr)
+\]
+for almost every $t$, which is the right-hand side of \eqref{eq:rhs}. This proves \eqref{eq:goal} and the proposition.
+\end{proof}
+

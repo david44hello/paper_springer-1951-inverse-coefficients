@@ -1,0 +1,59 @@
+\section{Two explicit solutions}\label{sec:model}
+
+For the series $S_\tau$ and $F_\tau$ of Section~\ref{subsec:two} and complex $\tau$, put
+\[
+U_u(\tau)=K_u(S_\tau),\qquad V_u(\tau)=K_u(F_\tau)\qquad(0\le u\le1).
+\]
+Their coefficients are polynomials in $u$ and $\tau$. By Lemma~\ref{lem:Kbasic}(i) and the expansions \eqref{eq:S} and \eqref{eq:F},
+\begin{equation}\label{eq:UV1}
+\cf{0}U_u(\tau)=\cf{0}V_u(\tau)=\tau,\qquad
+\cf{2m}U_1(\tau)=\frac{\cat_m\,\tau^{m+1}}{(2m)!},\qquad\cf{2m}V_1(\tau)=\frac{2^{-m}\cat_m\,\tau^{m+1}}{(2m)!}.
+\end{equation}
+
+\begin{lemma}\label{lem:model}
+Let $0\le u\le1$.
+\begin{enumerate}
+\item[(i)] The series $U_u(\tau)$ and $V_u(\tau)$ contain only even powers of $x$. For real $\tau\ge0$ the
+coefficients of $V_u(\tau)$ and of $U_u(\tau)-V_u(\tau)$ are non-negative.
+\item[(ii)] For all complex $\tau$,
+\begin{equation}\label{eq:Vder}
+\frac{\partial V_u}{\partial\tau}(\tau)=1+x^2\int_0^u(1-v)\,V_v(\tau)\,dv .
+\end{equation}
+\item[(iii)] Let $t>0$ and let $\chi$ be a random sign with mean $\omega\in[-1,1]$. Then
+\begin{equation}\label{eq:Uder}
+\E_\chi\Bigl[e^{u\sqrt t\,\chi x}+x^2\int_0^u(1-v)\,e^{(u-v)\sqrt t\,\chi x}\,U_v(t)\,dv\Bigr]
+=\frac{\partial U_u}{\partial t}(t)+\frac{\omega\,u\,x}{\sqrt t}\,U_u(t).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since the series $S_\tau$ and $F_\tau$ are odd, the first statement follows from Lemma~\ref{lem:Kbasic}(iii). For
+$\tau\ge0$ the coefficients of $S_\tau$ dominate those of $F_\tau$, which are non-negative, by \eqref{eq:S} and
+\eqref{eq:F}. The second statement now follows from Lemma~\ref{lem:Kbasic}(iv).
+
+(ii) By the chain rule and \eqref{eq:SFder}, $\partial V_u/\partial\tau=\dd K_u(F_\tau)[1/(w-F_\tau)]$, and
+\eqref{eq:Vder} is \eqref{eq:Kder} with $H=F_\tau$ and $a=0$.
+
+(iii) Write $S=S_t$. By \eqref{eq:Kder} with $H=S$ and $a=\sqrt t\,\chi$, the left-hand side of \eqref{eq:Uder} equals
+$\dd K_u(S)[L]$ with $L=\E_\chi[1/(w-S-\sqrt t\,\chi)]$. Using $(w-S)^2-t=(w-S)(w-2S)$, which follows from $S(w-S)=t$, we find
+\[
+L=\frac{w-S+\omega\sqrt t}{(w-S)^2-t}=\frac{1}{w-2S}\Bigl(1+\frac{\omega\sqrt t}{w-S}\Bigr)
+=\frac{1}{w-2S}\Bigl(1+\frac{\omega S}{\sqrt t}\Bigr)=\frac{\partial S}{\partial t}-\frac{\omega}{\sqrt t}\,\frac{\partial S}{\partial w},
+\]
+by \eqref{eq:SFder}. Now $\dd K_u(S)[\partial S/\partial t]=\partial U_u/\partial t$ by the chain rule, and
+$\dd K_u(S)[\partial S/\partial w]=-uxU_u(t)$ by \eqref{eq:Kshift}.
+\end{proof}
+
+By \eqref{eq:Vder}, the chain rule and
+\eqref{eq:q},
+\[
+\frac{\partial}{\partial t}V_u\bigl(h_1(t)\bigr)=\int_{\T}\xi^2\Bigl(1+x^2\int_0^u(1-v)\,V_v\bigl(h_1(t)\bigr)\,dv\Bigr)d\mu_t(\xi)
+\]
+for almost every $t$. That is, the series $V_u(h_1(t))$ satisfy \eqref{eq:system} with every $a_t(\xi)$ replaced by $0$. Thus $F_\tau$ with
+$\tau=h_1(t)$ is the evolution in which the measures $\mu_t$ enter only through $h_1'(t)=\int\xi^2\,d\mu_t$.
+This is why $V_u(h_1(t))$ is subtracted from $K_u(H_t)$ in Proposition~\ref{prop:compare} below, and it is what
+produces the center in \eqref{eq:disk}. Equation \eqref{eq:Uder} says that the series $U_u(t)$ satisfy \eqref{eq:system} with $P\equiv0$ and
+with the measure on the circle replaced by a random sign, up to the last term, which will account for the change of
+the constant term $P(t)$.
+
