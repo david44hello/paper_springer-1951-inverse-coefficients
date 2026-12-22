@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-22 14:48:44 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 60191101744c91662806b3a3426a8a377ca6c64685cc82a4e045c199af753894
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-22 14:48:38 UTC (signed by DigiCert, serial 0xB52F706256584C467B5FA0382B68CCAB; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-22 14:48 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981189 at 2026-12-22 15:48:42 UTC (block hash 00000000000000000001734b59158c044bb5b96f981b8b74b0a4f7755e30b740; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 60191101744c91662806b3a3426a8a377ca6c64685cc82a4e045c199af753894) at 2026-12-22 14:48:38 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf.tsr certifies Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf (SHA-256 aea0636ac3be4a24762d96747669a449e817b4180ea66bd580c406232b7dcb6c) at 2026-12-22 14:48:38 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 60191101744c91662806b3a3426a8a377ca6c64685cc82a4e045c199af753894) — Pending Bitcoin confirmation — submitted 2026-12-22 14:48 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf.ots certifies Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf (SHA-256 aea0636ac3be4a24762d96747669a449e817b4180ea66bd580c406232b7dcb6c) — Pending Bitcoin confirmation — submitted 2026-12-22 14:48 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 60191101744c91662806b3a3426a8a377ca6c64685cc82a4e045c199af753894) — Confirmed in Bitcoin block #981189 at 2026-12-22 15:48:42 UTC (block 00000000000000000001734b59158c044bb5b96f981b8b74b0a4f7755e30b740).
+- OpenTimestamps (.ots): Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf.ots certifies Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf (SHA-256 aea0636ac3be4a24762d96747669a449e817b4180ea66bd580c406232b7dcb6c) — Confirmed in Bitcoin block #981189 at 2026-12-22 15:48:42 UTC (block 00000000000000000001734b59158c044bb5b96f981b8b74b0a4f7755e30b740).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
