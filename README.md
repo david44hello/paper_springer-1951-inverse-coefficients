@@ -2,22 +2,24 @@
 
 Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-## Paper & Registry (v4, December 20, 2026)
+## Paper & Registry (v5)
 
-- **Paper (v4, 21 pages):** [paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf](paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf)
-- **Public LaTeX source (v4):** [tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex](tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex)
+- **Paper (v5, 21 pages):** [paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf](paper/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf)
+- **Public LaTeX source (v5):** [tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.tex](tex/Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.tex)
+- **Permanent record:** https://mathpreprints.org/OPBVR.WXJRV
 - **Hexagon:** https://hexagonmath.org/2611.00925
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24458897
-- **Zenodo (v4):** https://doi.org/10.5281/zenodo.25457730
-- **Palomar Registry (`PALOMAR-2026-12-03-000118` v1):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000118&version=1 (anchored at tag [`v3.03`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.03/lean), covering 16 core targets of Theorems 1.2–1.4)
+- **Zenodo (v5):** https://doi.org/10.5281/zenodo.25530474
 - **Cryptographic timestamp proofs:** [timestamps](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/main/timestamps)
 
-Version v4 standardizes the front-page Lean verification wording and public chronology; the mathematics and Lean 4 formalization are unchanged. All 30 compared declarations are preserved at immutable tag [`v3.01`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean).
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000118` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000118&version=1 registers 16 selected statements, the core statements of Theorems 1.2, 1.3, and 1.4, on tag https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.03/lean ). All 30 checked statements (Theorems 1.2–1.4, the exterior area theorem, the normalized Loewner representation, and supporting statements) are proved unconditionally using only Lean's three standard axioms.
 
 ## What is in this repository
 
-- `paper/` — frozen PDF of the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.pdf`, v4, 21 pages).
-- `tex/` — public LaTeX source for the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v4.tex`, sections, and figures).
+- `paper/` — frozen PDF of the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.pdf`, v5, 21 pages).
+- `tex/` — public LaTeX source for the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v5.tex`, sections, and figures).
 - [lean/](lean/) — the Lean 4 formalization of the paper's three main theorems (pinned at tag [`v3.01`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean)). Its README says what is proved and how to verify it.
 - [comparator/](comparator/) — the Lean statements with their proofs left out, and the setup that checks that the proof in `lean/` proves exactly these statements. Its README gives the one command.
 - `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
