@@ -1,112 +1,257 @@
-\section{The comparison}\label{sec:compare}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype,afterpage}
+\usetikzlibrary{patterns,arrows.meta}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Springer's 1951 conjecture on inverse coefficients settled: true at every odd order, false at every even order from four on},pdfauthor={Dave Goel}}
 
-We return to the setting of Lemma~\ref{lem:flow}: $g\in\Sig$ omits the closed disk with center $w_0$ and radius
-$\rho=\sqrt s$, and $Y_t=w+P(t)-H_t$, $h_1(t)$ and $\mu_t$ are as in that lemma.
+\setcounter{bottomnumber}{2}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.15}
 
-\begin{proposition}\label{prop:compare}
-For all $n\ge0$, $t\in[s,1]$, $u\in[0,1]$ and $c\in\C$,
-\begin{equation}\label{eq:compare}
-\Bigl|\cf{2n}\Bigl(e^{cx}K_u(H_t)-V_u\bigl(h_1(t)\bigr)\Bigr)\Bigr|
-\le\cf{2n}\Bigl(e^{|c-uP(t)|\,x}\,U_u(t)-V_u(t)\Bigr).
-\end{equation}
-\end{proposition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
-The exponentials $e^{cx}$ and $e^{|c-uP(t)|x}$ multiply only $K_u(H_t)$ and $U_u(t)$, not the series
-$V_u$. On the left, $V_u$ is evaluated at the complex number $h_1(t)$, and on the right at the real number $t$. For $c=0$,
-$u=1$ and $t=1$, inequality \eqref{eq:compare} is equivalent to inequality \eqref{eq:disk} with $m=n$ for functions
-that omit a disk. Section~\ref{sec:proofs} gives the details and removes this restriction by a dilation. The exponent $|c-uP(t)|$ on the right is chosen so that its derivative with respect to $t$ produces the
-last term of \eqref{eq:Uder}. The proof is by induction on $n$, and the additional parameters $u$ and $c$ are needed for it. Indeed, by
-\eqref{eq:lambdader} below, the coefficient of $x^{2n}$ of the derivative with respect to $t$ of
-$e^{cx}K_u(H_t)-V_u(h_1(t))$ involves, besides an explicit term, only coefficients of $x^{2n-2}$ of series of the same form, with other
-values $v\le u$ and $c+(u-v)a_t(\xi)$ of the two parameters. In the induction
-step, the modulus of each term will be bounded by a convex function of $|Z+\beta\xi|^2$, where $Z=c-uP(t)$ and
-$\beta\ge0$, and the following elementary inequality will replace the integral over $\xi\in\T$ by an average over
-two points.
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ext}{\Delta}
+\newcommand{\Sig}{\Sigma_0}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\cat}{C}
+\newcommand{\mm}{\mathcal{H}}
+\newcommand{\cf}[1]{[x^{#1}]}
+\newcommand{\dd}{\mathrm{d}}
 
-\begin{lemma}\label{lem:chord}
-Let $\Phi$ be a convex function on $[0,\infty)$, let $\mu$ be a probability measure on $\T$, let $Z\in\C$ and $r=|Z|$,
-and put $\omega=\re\bigl(\overline Z\int\xi\,d\mu(\xi)\bigr)/r$ if $r>0$ and $\omega=0$ if $r=0$. Then, for every $\beta\ge0$,
-\[
-\int_\T\Phi\bigl(|Z+\beta\xi|^2\bigr)\,d\mu(\xi)\le\E_\chi\,\Phi\bigl((r+\beta\chi)^2\bigr),
-\]
-where $\chi$ is a random sign with mean $\omega$.
-\end{lemma}
+\title{Springer's 1951 conjecture on inverse coefficients settled: true at every odd order, false at every even order from four on}
+\author{Dave Goel}
+\date{}
 
-\begin{proof}
-Let $\xi\in\T$ and put $\omega_\xi=\re(\overline Z\xi)/r$ if $r>0$ and $\omega_\xi=0$ if $r=0$. Then $|\omega_\xi|\le1$ and
-\[
-|Z+\beta\xi|^2=r^2+\beta^2+2\beta r\omega_\xi=\frac{1+\omega_\xi}{2}(r+\beta)^2+\frac{1-\omega_\xi}{2}(r-\beta)^2,
-\]
-so convexity gives
-$\Phi(|Z+\beta\xi|^2)\le\frac{1+\omega_\xi}{2}\Phi((r+\beta)^2)+\frac{1-\omega_\xi}{2}\Phi((r-\beta)^2)$.
-Integrating with respect to $\mu$ and using $\int \omega_\xi\,d\mu(\xi)=\omega$ proves the lemma.
-\end{proof}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-22pt}
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.24458898}{November 23, 2026, 08:18 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/OPBVR.WXJRV}{mathpreprints.org/OPBVR.WXJRV}
+\end{center}
 
-Note that the mean $\omega$ in Lemma~\ref{lem:chord} does not depend on $\beta$ or on $\Phi$. Hence one random sign
-serves for every scale $\beta$ and every convex function at once. This is what will allow us to treat all terms of
-the derivative together.
+\begin{abstract}
+Let $g(z)=z+b_1z^{-1}+b_2z^{-2}+\cdots$ be analytic and one-to-one in $|z|>1$, and let
+$G(w)=w+B_1w^{-1}+B_2w^{-2}+\cdots$ be its inverse near infinity. Fix $n\ge1$, and let $q$ be the least prime
+divisor of $n+1$. In 1951 Springer conjectured that, among all such $g$, the modulus of the inverse coefficient $B_n$
+is largest when $g$ maps $|z|>1$ onto the complement of $q$ straight slits of equal length that issue from
+the origin at equal angles. At odd orders $n=2m+1$ the conjecture reads
+$|B_{2m+1}|\le \cat_m$, where $\cat_m=(2m)!/(m!\,(m+1)!)$ is a Catalan number, with equality only for the maps
+$z+e^{i\theta}/z$. This case was known for $m\le 7$ and for odd functions $g$, and further cases through $m=16$
+have been reported. We prove this inequality and
+the equality statement for every $m$ and every $g$. More precisely, $B_{2m+1}$
+lies in the closed disk with center $-2^{-m}\cat_m\, b_1^{m+1}$ and radius $(1-2^{-m})\cat_m$. The proof follows the inverse function along a Loewner evolution and bounds its coefficients, by induction, by
+those of the inverses of the slit maps $z+t/z$.
+For $n=2$ the conjecture is a classical theorem of Schiffer and
+Golusin. For every even $n\ge 4$ the conjecture is false. When $n+1$ is not divisible by $3$, this failure is due
+to Chang, Schiffer and Schober (1981) and Kuznetsov (1988). We establish the failure at the remaining orders
+$n=8,14,20,\ldots$, and we give explicit counterexamples for every even $n\ge4$.
+For even $n\ge4$ the exact maximum of $|B_n|$ remains open, while our explicit counterexamples give a lower bound of
+order $2^nn^{-3/2}$, compared with the conjectured $2/(n+1)$ when $n+1$ is prime.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-23, 08:18 UTC} --- v2.20: \href{https://doi.org/10.5281/zenodo.24458898}{doi:10.5281/zenodo.24458898} (latest \href{https://doi.org/10.5281/zenodo.24458897}{24458897}) $\cdot$ \href{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v2.20}{GitHub v2.20}
+\item \textbf{2026-11-23, 16:11 UTC} --- v2.40: \href{https://doi.org/10.5281/zenodo.24471959}{doi:10.5281/zenodo.24471959} $\cdot$ \href{https://hexagonmath.org/2611.00925}{Hexagon 2611.00925}
+\item \textbf{2026-12-02, 20:37 UTC} --- v3.01: \href{https://doi.org/10.5281/zenodo.24760938}{doi:10.5281/zenodo.24760938} $\cdot$ \href{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01}{GitHub v3.01}
+\item \textbf{2026-12-20, 17:30 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25457730}{doi:10.5281/zenodo.25457730} $\cdot$ \href{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v4}{GitHub v4}
+\item \textbf{2026-12-22, 14:34 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25530474}{doi:10.5281/zenodo.25530474} $\cdot$ \href{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v5}{GitHub v5}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000118} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000118&version=1} registers 16 selected statements, the core statements of Theorems 1.2, 1.3, and 1.4, on tag \url{https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.03/lean} ). All 30 checked statements (Theorems~1.2--1.4, the exterior area theorem, the normalized Loewner representation, and supporting statements) are proved unconditionally using only Lean's three standard axioms.}
+\setcounter{footnote}{2}
 
-\begin{proof}[Proof of Proposition~\ref{prop:compare}]
-We use induction on $n$. For $n=0$ both sides of \eqref{eq:compare} vanish, since
-$\cf0K_u(H_t)=h_1(t)=\cf0V_u(h_1(t))$ and $\cf0U_u(t)=t=\cf0V_u(t)$ by \eqref{eq:UV1}. Let $n\ge1$ and suppose that
-\eqref{eq:compare} holds with $n-1$ in place of $n$, for all $t$, $u$ and $c$. Fix $u\in[0,1]$ and $c\in\C$, write
-$Z(t)=c-uP(t)$ and $r(t)=|Z(t)|$, and put
-\[
-\lambda(t)=\cf{2n}\Bigl(e^{cx}K_u(H_t)-V_u\bigl(h_1(t)\bigr)\Bigr),\qquad
-\Lambda(t)=\cf{2n}\Bigl(e^{r(t)x}\,U_u(t)-V_u(t)\Bigr).
-\]
-Both functions are absolutely continuous on $[s,1]$. At $t=s$ we have $H_s=0$ and $h_1(s)=0$, so $\lambda(s)=0$,
-while $\Lambda(s)\ge\cf{2n}(U_u(s)-V_u(s))\ge0$ by Lemma~\ref{lem:model}(i). It therefore suffices to prove that
-\begin{equation}\label{eq:goal}
-|\lambda'(t)|\le\Lambda'(t)\qquad\text{for almost every }t\in[s,1],
-\end{equation}
-for then $|\lambda(t)|\le\int_s^t|\lambda'|\le\Lambda(t)-\Lambda(s)\le\Lambda(t)$.
+{\small\noindent\textit{Historical note:} Subsequent work by Li (2026) used our circular-arc construction to establish the sharp asymptotic
+$\sup|B_{2m}|\sim\frac{1}{2m}\binom{2m}{m}$.\par}
+\medskip
 
-\emph{The derivative of $\lambda$.} By \eqref{eq:system}, and by \eqref{eq:Vder} and \eqref{eq:q}, for almost every $t$,
-\begin{equation}\label{eq:lambdader}
-\lambda'(t)=\int_\T\xi^2\,\cf{2n}\Bigl(e^{(c+ua)x}-1+x^2\int_0^u(1-v)\Bigl(e^{(c+(u-v)a)x}K_v(H_t)-V_v\bigl(h_1(t)\bigr)\Bigr)dv\Bigr)d\mu_t(\xi),
-\end{equation}
-where $a=a_t(\xi)=\sqrt t\,\xi-P(t)$. After multiplication by $x^2$, the coefficient of $x^{2n}$ of the inner integral
-is the integral of the coefficient of $x^{2n-2}$ of the expression $e^{c'x}K_v(H_t)-V_v(h_1(t))$ with $c'=c+(u-v)a$,
-and the induction hypothesis applies to this coefficient. Since $c'-vP(t)=Z(t)+(u-v)\sqrt t\,\xi$ and
-$c+ua=Z(t)+u\sqrt t\,\xi$, we obtain, using $|\xi|=1$,
-\begin{equation}\label{eq:lambdabound}
-|\lambda'(t)|\le\int_\T\Bigl(\Psi\bigl(|Z+u\sqrt t\,\xi|^2\bigr)+\int_0^u(1-v)\,\Phi_v\bigl(|Z+(u-v)\sqrt t\,\xi|^2\bigr)\,dv\Bigr)d\mu_t(\xi),
-\end{equation}
-where $Z=Z(t)$ and, for $y\ge0$,
-\[
-\Psi(y^2)=\cf{2n}\bigl(e^{yx}-1\bigr)=\frac{y^{2n}}{(2n)!},\qquad
-\Phi_v(y^2)=\cf{2n-2}\bigl(e^{yx}U_v(t)-V_v(t)\bigr)\quad(0\le v\le u).
-\]
-Because $U_v(t)$ contains only even powers of $x$ and has non-negative coefficients (Lemma~\ref{lem:model}(i)),
-$\cf{2n-2}(e^{yx}U_v(t))=\sum_{k=0}^{n-1}\frac{y^{2k}}{(2k)!}\cf{2n-2-2k}U_v(t)$ is a polynomial in $y^2$ with
-non-negative coefficients. Thus $\Psi$ and all the $\Phi_v$ are convex functions of $y^2\in[0,\infty)$.
+{\small\noindent\textit{Keywords:} univalent functions, inverse coefficients, Springer's conjecture,
+Loewner differential equation, Catalan numbers.
 
-\emph{Reduction to a random sign.} Let $\omega=\omega(t)$ be the number associated with $\mu=\mu_t$ and $Z=Z(t)$ in
-Lemma~\ref{lem:chord}, and let $\chi$ be a random sign with mean $\omega$. Exchanging the integrals over $v$ and
-$\xi$ in \eqref{eq:lambdabound} and applying that lemma for each fixed $v$, with $\beta=u\sqrt t$ and $\beta=(u-v)\sqrt t$, we obtain averages of $\Psi(y^2)$ and
-$\Phi_v(y^2)$ with $y=r+\beta\chi$. This number may be negative. However, the coefficient of an even power of $x$ in
-$e^{yx}$ or in $e^{yx}U_v(t)$ is unchanged when $y$ is replaced by $-y$, so the formulas that define $\Psi$ and
-$\Phi_v$ remain valid for it. We get
-\begin{align}
-|\lambda'(t)|&\le\E_\chi\,\cf{2n}\Bigl(e^{(r+u\sqrt t\,\chi)x}-1+x^2\!\int_0^u\!(1-v)\bigl(e^{(r+(u-v)\sqrt t\,\chi)x}U_v-V_v\bigr)dv\Bigr)\notag\\
-&=\cf{2n}\Bigl(e^{rx}\,\E_\chi\Bigl[e^{u\sqrt t\,\chi x}+x^2\!\int_0^u\!(1-v)e^{(u-v)\sqrt t\,\chi x}U_v\,dv\Bigr]-1-x^2\!\int_0^u\!(1-v)V_v\,dv\Bigr)\notag\\
-&=\cf{2n}\Bigl(e^{rx}\Bigl(\frac{\partial U_u}{\partial t}+\frac{\omega\,u\,x}{\sqrt t}U_u\Bigr)-\frac{\partial V_u}{\partial t}\Bigr),\label{eq:rhs}
-\end{align}
-where $r=r(t)$, the series $U_v$, $V_v$ and their derivatives are evaluated at $t$, and the last step uses
-\eqref{eq:Uder} and \eqref{eq:Vder}.
+\noindent\textit{2020 Mathematics Subject Classification:} Primary 30C50; Secondary 30C55, 30C75.\par}
 
-\emph{The derivative of $\Lambda$.} The coefficient $\cf{2n}(e^{rx}U_u(t))$ is a polynomial in $r^2$ and $t$, and
-$r(t)^2=|c-uP(t)|^2$ is absolutely continuous. By \eqref{eq:flow},
-\[
-\frac{d}{dt}\,r(t)^2=-2u\,\re\bigl(\overline{Z(t)}\,P'(t)\bigr)=\frac{2u}{\sqrt t}\,\re\Bigl(\overline{Z(t)}\int_\T\xi\,d\mu_t(\xi)\Bigr)=\frac{2u\,\omega(t)\,r(t)}{\sqrt t}
-\]
-for almost every $t$. When $r(t)=0$ both sides vanish. For $r>0$ the derivative of $\cf{2n}(e^{rx}U_u)$ with respect to
-$r^2$ is $\frac{1}{2r}\cf{2n}(xe^{rx}U_u)$, and for $r=0$ we have $\cf{2n}(xU_u)=0$, because $U_u$ contains only even
-powers of $x$. It follows that
-\[
-\Lambda'(t)=\cf{2n}\Bigl(e^{rx}\Bigl(\frac{\omega\,u\,x}{\sqrt t}U_u+\frac{\partial U_u}{\partial t}\Bigr)-\frac{\partial V_u}{\partial t}\Bigr)
-\]
-for almost every $t$, which is the right-hand side of \eqref{eq:rhs}. This proves \eqref{eq:goal} and the proposition.
-\end{proof}
+\input{sec_intro}
+\input{sec_prelim}
+\input{sec_flow}
+\input{sec_residue}
+\input{sec_model}
+\input{sec_compare}
+\input{sec_proofs}
+\input{sec_even}
+\input{sec_discussion}
 
+\section*{Acknowledgments}
+{\interlinepenalty=10000
+We thank Cheng Li for correspondence following the first version of this paper and for sharing~\cite{Li26}.
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.\par}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem{BaernsteinSchober} A. Baernstein II and G. Schober, Estimates for inverse coefficients of univalent
+functions from integral means, \emph{Israel J. Math.} \textbf{36} (1980), 75--82.
+
+\bibitem{Bazilevich} I. E. Bazilevich, Compl\'ement \`a mes notes ``Zum Koeffizientenproblem der schlichten
+Funktionen'' et ``Sur les th\'eor\`emes de Koebe-Bieberbach'' (in Russian, with a summary in French),
+\emph{Mat. Sb.} \textbf{2(44)} (1937), 689--698.
+
+\bibitem{CSS} A. Chang, M. M. Schiffer and G. Schober, On the second variation for univalent functions,
+\emph{J. Analyse Math.} \textbf{40} (1981), 203--238.
+
+\bibitem{Chen} J. Chen, On the Springer conjecture for the coefficients of inverses of meromorphic univalent
+functions (in Chinese), \emph{J. Fudan Univ. Nat. Sci.} (1982), no.~2, 211--219. Cited from its abstract in CNKI.
+
+\bibitem{Ding} Z. Ding, On the Springer conjecture for the coefficients of the inverses of univalent meromorphic
+functions (in Chinese), \emph{Ziran Zazhi (Nature Magazine)} (1982), no.~7, 553. Cited from its record in CNKI.
+
+\bibitem{Duren} P. L. Duren, \emph{Univalent Functions}, Grundlehren der mathematischen Wissenschaften 259,
+Springer-Verlag, New York, 1983.
+
+\bibitem{Gao} C. Gao, On the Springer's conjecture, \emph{J. Hunan Univ.} \textbf{11} (1984), no.~1, 119--121. Cited from Zbl~0593.30021.
+
+\bibitem{Golusin} G. M. Golusin, Einige Koeffizientenabsch\"atzungen f\"ur schlichte Funktionen,
+\emph{Mat. Sb.} \textbf{3(45)} (1938), 321--330.
+
+\bibitem{Gumenyuk} P. Gumenyuk, Parametric representation of univalent functions with boundary regular fixed points,
+\emph{Constr. Approx.} \textbf{46} (2017), 435--458. Preprint: \url{https://arxiv.org/abs/1603.04043}
+
+\bibitem{HL} W. K. Hayman and E. F. Lingham, \emph{Research Problems in Function Theory: Fiftieth Anniversary Edition},
+Problem Books in Mathematics, Springer, Cham, 2019.
+
+\bibitem{Huang} X. Huang, On the Springer's conjecture of the coefficients of univalent meromorphic functions,
+\emph{Chinese Ann. Math. Ser. A} \textbf{4} (1983), 713--716. Cited from Zbl~0557.30016 and its abstract in CNKI.
+
+\bibitem{Kubota74} Y. Kubota, A coefficient inequality for certain meromorphic univalent functions,
+\emph{K\=odai Math. Sem. Rep.} \textbf{26} (1974), 85--94.
+
+\bibitem{Kubota75} Y. Kubota, On the fourth coefficient of meromorphic univalent functions,
+\emph{K\=odai Math. Sem. Rep.} \textbf{26} (1975), 267--288.
+
+\bibitem{Kubota} Y. Kubota, Coefficients of meromorphic univalent functions, \emph{K\=odai Math. Sem. Rep.}
+\textbf{28} (1977), 253--261.
+
+\bibitem{Kubota89} Y. Kubota, A coefficient inequality for meromorphic univalent functions, in: \emph{Analytic
+Function Theory of One Complex Variable}, Pitman Res. Notes Math. Ser. 212, 1989, pp.~77--85. Cited from Zbl~0681.30010.
+
+\bibitem{Kuznetsov} V. O. Kuznetsov, On properties of associated quadratic differentials in some extremal
+problems (in Russian), \emph{Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI)} \textbf{168} (1988),
+85--97. English translation: \emph{J. Soviet Math.} \textbf{53} (1991), no.~3, 277--284.
+
+\bibitem{LeungSchober} Y. J. Leung and G. Schober, Some coefficient problems and applications,
+\emph{Pacific J. Math.} \textbf{145} (1990), 71--95.
+
+\bibitem{Li26} C. Li, Sharp radial moments and even inverse coefficients of exterior univalent maps,
+November 2026. Preprint: \url{https://hexagonmath.org/2611.01323v1}
+
+\bibitem{Loewner} K. L\"owner, Untersuchungen \"uber schlichte konforme Abbildungen des Einheitskreises. I,
+\emph{Math. Ann.} \textbf{89} (1923), 103--121.
+
+\bibitem{MRJ} M. L. Mogra, T. R. Reddy and O. P. Juneja, Meromorphic univalent functions with positive coefficients,
+\emph{Bull. Austral. Math. Soc.} \textbf{32} (1985), 161--176.
+
+\bibitem{Netanyahu} E. Netanyahu, Extremal problems for schlicht functions in the exterior of the unit circle,
+\emph{Canad. J. Math.} \textbf{17} (1965), 335--341.
+
+\bibitem{Pommerenke} Ch. Pommerenke, \emph{Univalent Functions}, Vandenhoeck \& Ruprecht, G\"ottingen, 1975.
+
+\bibitem{QiuHuang} H. Qiu and X. Huang, On the fourth coefficient of the inverse of a real univalent meromorphic
+function (in Chinese), \emph{J. Guangxi Univ. Nat. Sci. Ed.} (1985), no.~2, 29--38. Cited from its record in CNKI.
+
+\bibitem{Ren78} F. Ren, a paper in \emph{Fudan Xuebao} (1978), no.~4, 93--96 (in Chinese), cited here from the
+reference list of~\cite{Ren80}, which gives no title.
+
+\bibitem{Ren80} F. Ren, Coefficients of inverses of meromorphic univalent functions, \emph{Kexue Tongbao
+(English Ed.)} \textbf{25} (1980), 277--280. Chinese original: \emph{Kexue Tongbao} \textbf{25} (1980), no.~5,
+193--195.
+
+\bibitem{RenFudan} F. Ren, On the Springer conjecture for schlicht meromorphic functions, \emph{Fudan J. Nat. Sci.}
+\textbf{19} (1980), 229--231. Cited from Zbl~0579.30017.
+
+\bibitem{Schiffer} M. Schiffer, Sur un probl\`eme d'extr\'emum de la repr\'esentation conforme,
+\emph{Bull. Soc. Math. France} \textbf{66} (1938), 48--55.
+
+\bibitem{Schober77} G. Schober, Coefficients of inverses of meromorphic univalent functions,
+\emph{Proc. Amer. Math. Soc.} \textbf{67} (1977), 111--116.
+
+\bibitem{Schober79} G. Schober, Coefficients of inverses of univalent functions with quasiconformal extensions,
+\emph{Kodai Math. J.} \textbf{2} (1979), 411--419.
+
+\bibitem{Siejka86} H. Siejka, On meromorphic univalent functions omitting a disc, \emph{Israel J. Math.}
+\textbf{54} (1986), 291--300.
+
+\bibitem{Siejka87} H. Siejka, On estimating some initial inverse coefficients for meromorphic univalent functions
+omitting a disc, \emph{Math. Scand.} \textbf{60} (1987), 229--238.
+
+\bibitem{SiejkaTammi} H. Siejka and O. Tammi, On estimating the inverse coefficients for meromorphic univalent
+functions omitting a disc, \emph{Ann. Acad. Sci. Fenn. Ser. A I Math.} \textbf{12} (1987), 85--93.
+
+\bibitem{Springer} G. Springer, The coefficient problem for schlicht mappings of the exterior of the unit circle,
+\emph{Trans. Amer. Math. Soc.} \textbf{70} (1951), 421--450.
+
+\bibitem{Tammi88} O. Tammi, Some coefficient estimations in the class $\Sigma_b'$ of meromorphic univalent
+functions, \emph{Ann. Acad. Sci. Fenn. Ser. A I Math.} \textbf{13} (1988), 125--136.
+
+\bibitem{Tan} D. Tan, On the strengthened Grunsky inequality and the Springer conjecture for univalent functions
+with real coefficients, \emph{Fudan J. Nat. Sci.} \textbf{22} (1983), 67--76. Cited from Zbl~0579.30020.
+
+\bibitem{Tsao} A. Tsao, Disproof of a coefficient conjecture for meromorphic univalent functions,
+\emph{Trans. Amer. Math. Soc.} \textbf{274} (1982), 783--796. Cited from its abstract.
+
+\bibitem{Wang83} G. Wang, On the Springer conjecture for $N=13$ (in Chinese), \emph{Kexue Tongbao} \textbf{28}
+(1983), 1278.
+
+\bibitem{Wang90} G. Wang, Springer conjecture on $N=17$, \emph{Chinese Sci. Bull.} \textbf{35} (1990), 1843--1845.
+Cited from Zbl~0735.30024 and from the Chinese announcement, \emph{Kexue Tongbao} \textbf{35} (1990), 318.
+
+\bibitem{Wang92} G. Wang, A new result on the Springer's conjecture, \emph{Adv. Math. (Beijing)} \textbf{21} (1992), 197--201. Cited from Zbl~0781.30013.
+
+\bibitem{Wang19} G. Wang, The Springer's conjecture and the Zalcman's conjecture is right on the fixed condition
+(in Chinese), \emph{J. Minnan Normal Univ. Nat. Sci.} \textbf{32} (2019), no.~1, 1--9. Cited from its abstract in CNKI.
+
+\bibitem{WangYang} G. Wang and S. Yang, On the Springer conjecture for $N=15$ (in Chinese), \emph{Kexue Tongbao}
+\textbf{30} (1985), 558.
+
+\bibitem{WangS} S. Wang, Conjecture of Springer on normalized univalent meromorphic functions (in Chinese),
+\emph{J. Northeast Forestry Inst.} (1984), no.~2, 127--135. Cited from its abstract in CNKI.
+
+\bibitem{XiaoWang} P. Xiao and G. Wang, On the Springer conjecture for univalent meromorphic functions (in Chinese),
+\emph{J. Sichuan Normal Univ. Nat. Sci.} (1983), no.~2, 28--36. Cited from its record in CNKI.
+
+\bibitem{Xiao} Z. Xiao, On the Springer conjecture for $N=12$ (in Chinese), \emph{Kexue Tongbao} \textbf{28}
+(1983), 510.
+
+\bibitem{XiaoZN} Z. Xiao, On Springer conjecture for $N=12$ (in Chinese), \emph{J. Central-South Inst. Min.
+Metall.} (1983), no.~3, 100--104. Cited from its abstract in CNKI.
+
+\bibitem{Yang} S. Yang, The proof of Springer's conjecture for $N=15$, \emph{J. Hunan Univ.} \textbf{11} (1984), no.~4, 122--131. Cited from its abstract in CNKI.
+
+\bibitem{YangN16} S. Yang, On the Springer conjecture for $N=16$ (in Chinese), \emph{Kexue Tongbao} \textbf{29}
+(1984), no.~23, 1471--1472.
+
+\bibitem{Yao} B. Yao, On the Springer's conjecture of the coefficients of univalent meromorphic functions,
+\emph{Chinese Ann. Math.} \textbf{3} (1982), 85--88. Cited from Zbl~0484.30014 and its abstract in CNKI.
+
+\bibitem{Zou} Z. Zou, On the Springer's conjecture for $N=15$ (in Chinese), \emph{J. Huaihua Teachers College
+Nat. Sci.} (1984), no.~1, 15--18. Cited from its abstract in CNKI.
+
+\end{thebibliography}
+}
+\end{document}
