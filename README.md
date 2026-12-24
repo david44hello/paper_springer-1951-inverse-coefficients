@@ -20,7 +20,7 @@ Lean 4 source: https://github.com/david44hello/paper_springer-1951-inverse-coeff
 
 - `paper/` — frozen PDF of the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v6.pdf`, v6, 21 pages).
 - `tex/` — public LaTeX source for the paper (`Goel_Springer_1951_conjecture_on_inverse_coefficients_settled_v6.tex`, sections, and figures).
-- [lean/](lean/) — the Lean 4 formalization of the paper's three main theorems (pinned at tag [`v3.01`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.01/lean)). Its README says what is proved and how to verify it.
+- [lean/](lean/) — the Lean 4 formalization of the paper's three main theorems, the one that is registered on Palomar (the files of tag [`v3.03`](https://github.com/david44hello/paper_springer-1951-inverse-coefficients/tree/v3.03/lean)). Its README says what is proved and how to verify it.
 - [comparator/](comparator/) — the Lean statements with their proofs left out, and the setup that checks that the proof in `lean/` proves exactly these statements. Its README gives the one command.
 - `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
 
