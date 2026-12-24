@@ -91,15 +91,19 @@ review:
     ReciprocalResidue.lean, genericProfile in FunctionalPolynomial.lean, and expSeries in
     ShiftedKernel.lean), two explicit inner-function annotations on HasDerivAt.comp
     (h := fun t : C => t^2) in DiskSlitMap.lean and KoebeFlowMap.lean (preventing module-mode
-    WHNF unfolding of private Complex.mulAux), and the module-mode probe header in
-    lean/scripts/audit.py (zero mathematical changes to any definition, theorem statement, or
-    proof), cold-built the Lean 4.35.0 module-mode project,
+    WHNF unfolding of private Complex.mulAux), the module-mode probe header in
+    lean/scripts/audit.py, and (for v3.03) including the already-proved membership conjunct
+    Sigma (diskSlitMap rho) directly in the attainment clause of TammiDisk.tammi_first_third so
+    the compared statement itself establishes admissibility in Sigma, cold-built the Lean 4.35.0
+    module-mode project,
     ran the 542-theorem axiom audit (scripts/audit.py + ReviewMainTypes.lean), and ran the
     16-target Palomar registry comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and
     negative changed-definition control). The 30-target full paper comparator (6-kernel paranoid:
     Lean default, Lean paranoid, lean4lean, nanoda, con-leche, con-ron; plus external nanoda
-    0.4.32) and whole-library leanchecker replay of Springer ran during packaging on the
-    byte-identical Lean tree; the verifier checked their input hashes and log records.
+    0.4.32) and whole-library leanchecker replay of Springer ran during v3.02 packaging on the
+    otherwise byte-identical Lean tree (v3.03 adds only the already-proved Sigma (diskSlitMap rho)
+    conjunct to TammiDisk.tammi_first_third, outside comparator/); the verifier checked their input
+    hashes and log records.
 alignment:
   namespace: Springer
   statements:
@@ -182,4 +186,6 @@ alignment:
     lean: Springer.TammiDisk.tammi_first_third
     module: RegistryChallenge
     status: proved
-    note: Proves both |B_1|, |B_3| <= 1 - rho^2 and attainment of both equalities by the omitted-disk slit map g + rho^2/g = z + 1/z.
+    note: Proves both |B_1|, |B_3| <= 1 - rho^2 for every g in Sigma omitting the closed disk of
+      radius rho, together with Sigma (diskSlitMap rho), disk omission, and attainment of both
+      equalities by the omitted-disk slit map g + rho^2/g = z + 1/z.
